@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Cart - OEM&AM Parts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Reused design tokens and many styles from the homepage for consistent branding */
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --primary-red:#dc2626;
+            --primary-red-dark:#b91c1c;
+            --accent-green:#10b981;
+            --dark-bg:#1f2937;
+            --light-gray:#f9fafb;
+            --medium-gray:#6b7280;
+            --border-color:#e5e7eb;
+            --text-dark:#111827;
+            --text-light:#6b7280;
+            --shadow-sm:0 1px 3px 0 rgba(0,0,0,0.1);
+            --shadow-md:0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg:0 10px 15px -3px rgba(0,0,0,0.1);
+            --shadow-xl:0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        body{
+            font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+            background:#ffffff;
+            color:var(--text-dark);
+            line-height:1.6;
+        }
+        .container{max-width:1200px;margin:0 auto;padding:0 1rem}
+        /* Header (condensed) */
+        .header{
+            background:linear-gradient(135deg,#1f2937 0%,#111827 100%);
+            box-shadow:var(--shadow-lg);
+            color:white;
+            position:sticky;top:0;z-index:1000;
+        }
+        .header-top{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+        .logo{font-weight:800;font-size:1.5rem;display:flex;align-items:center;}
+        .logo::before{content:"🔧";font-size:1.5rem}
+        .logo .red{color:var(--primary-red)}
+        .header-icons{display:flex;gap:.75rem}
+        .icon-btn{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);padding:.5rem .75rem;border-radius:6px;color:white}
+        /* Page Title */
+        .page-header{padding:2rem 0 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .page-title{font-size:1.75rem;font-weight:700}
+        .muted{color:var(--text-light);font-size:.95rem}
+        /* Cart layout */
+        .cart-wrap{display:grid;grid-template-columns:1fr 360px;gap:2rem;margin-bottom:3rem}
+        @media (max-width: 900px){.cart-wrap{grid-template-columns:1fr;}}
+        .cart-card{
+            background:white;border:1px solid var(--border-color);box-shadow:var(--shadow-md);padding:1.25rem;border-radius:8px;
+        }
+        .cart-items{display:flex;flex-direction:column;gap:1rem}
+        .cart-item{display:flex;gap:1rem;align-items:center;padding:1rem;border-radius:8px;border:1px solid #f3f4f6}
+        .cart-item .thumb{width:120px;height:90px;background-size:cover;background-position:center;border-radius:6px;flex-shrink:0}
+        .item-details{flex:1}
+        .item-title{font-weight:700;font-size:1.05rem;margin-bottom:.35rem}
+        .item-meta{color:var(--text-light);font-size:.9rem;margin-bottom:.5rem}
+        .price-qty-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+        .item-price{color:var(--primary-red);font-weight:800;font-size:1.125rem}
+        .qty-controls{display:flex;align-items:center;gap:.5rem;border-radius:8px;padding:.25rem;background:#fafafa;border:1px solid var(--border-color)}
+        .qty-controls button{background:white;border:1px solid var(--border-color);padding:.35rem .6rem;border-radius:6px;cursor:pointer}
+        .qty-controls input{width:44px;text-align:center;border:none;background:transparent;font-weight:600}
+        .remove-link{color:var(--medium-gray);font-size:.9rem;cursor:pointer;text-decoration:underline}
+        /* Summary card */
+        .summary-card{background:white;border:1px solid var(--border-color);box-shadow:var(--shadow-md);padding:1.25rem;border-radius:8px;position:sticky;top:1.25rem;height:fit-content}
+        .summary-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;font-weight:600}
+        .summary-row.small{font-weight:500;color:var(--text-light);font-size:.95rem}
+        .total{font-size:1.5rem;color:var(--primary-red)}
+        .checkout-btn{display:block;width:100%;background:linear-gradient(135deg,var(--accent-green) 0%,#059669 100%);color:white;padding:0.95rem;border:none;border-radius:8px;font-weight:700;cursor:pointer;margin-top:1rem;box-shadow:var(--shadow-md)}
+        .checkout-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+        .promo{display:flex;gap:.5rem;margin-top:1rem}
+        .promo input{flex:1;padding:.6rem;border:1px solid var(--border-color);border-radius:6px}
+        .promo button{padding:.6rem .75rem;background:var(--light-gray);border:1px solid var(--border-color);border-radius:6px;cursor:pointer}
+        /* Empty cart (fallback styling) */
+        .empty{padding:2rem;text-align:center;color:var(--text-light);background:white;border:1px solid var(--border-color);box-shadow:var(--shadow-md);border-radius:8px}
+        /* Footer: copied from the homepage to match exactly */
+        .footer{background:linear-gradient(135deg,#1f2937 0%,#111827 100%);color:white;padding:4rem 0 0;margin-top:3rem}
+        .footer-content{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:3rem;margin-bottom:3rem}
+        .footer-logo{font-size:1.75rem;font-weight:800;margin-bottom:1rem}
+        .footer-logo .red{color:var(--primary-red)}
+        .footer-description{color:#d1d5db;line-height:1.6;margin-bottom:1.5rem}
+        .social-links{display:flex;gap:.75rem}
+        .social-link{display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;background:rgba(255,255,255,0.1);text-decoration:none;transition:all .3s}
+        .social-link:hover{background:var(--primary-red);transform:translateY(-2px)}
+        .footer-title{font-size:1.125rem;font-weight:600;margin-bottom:1.25rem;color:white}
+        .footer-links{list-style:none}
+        .footer-links li{margin-bottom:.75rem}
+        .footer-links a{color:#d1d5db;text-decoration:none;transition:color .3s}
+        .footer-links a:hover{color:var(--primary-red)}
+        .contact-info p{color:#d1d5db;margin-bottom:.75rem;line-height:1.5}
+        .footer-bottom{border-top:1px solid #374151;padding:1.5rem 0}
+        .footer-bottom-content{display:flex;justify-content:space-between;align-items:center;color:#9ca3af}
+        .footer-bottom-links{display:flex;gap:1.5rem}
+        .footer-bottom-links a{color:#9ca3af;text-decoration:none}
+        .footer-bottom-links a:hover{color:var(--primary-red)}
+        @media (max-width:1024px){.footer-content{grid-template-columns:1fr 1fr;}}
+        @media (max-width:640px){.footer-content{grid-template-columns:1fr;text-align:center}.footer-bottom-content{flex-direction:column;gap:1rem;text-align:center}.footer-bottom-links{justify-content:center}}
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-top">
+            <div class="logo"><span class="red">eLite</span>Partz</div>
+            <div class="header-icons">
+
+                <button class="icon-btn" title="Shopping Cart">🛒 <span class="icon-badge" style="background:var(--primary-red);color:#fff;border:2px solid white;margin-left:6px;font-size:.8rem;padding:2px 6px;border-radius:12px">1</span></button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top:1.25rem;padding-bottom:2rem">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Shopping Cart</h1>
+                <div class="muted">Review the items in your cart and proceed to checkout</div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center">
+                <a href="index.html" style="text-decoration:none;color:var(--primary-red);font-weight:700">← Continue shopping</a>
+            </div>
+        </div>
+
+        <div class="cart-wrap">
+            <!-- Left: Cart items -->
+            <div class="cart-card">
+                <h2 style="margin-bottom:1rem">Items in your cart</h2>
+
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be loaded dynamically from Firestore -->
+                </div>
+
+                <div style="margin-top:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem">
+                    <div style="display:flex;gap:.5rem;align-items:center">
+                        <input type="checkbox" id="giftWrap" />
+                        <label for="giftWrap" style="color:var(--text-light)">Add gift wrap ($4.99)</label>
+                    </div>
+                    <div style="color:var(--text-light);font-weight:600">Estimated taxes calculated at checkout</div>
+                </div>
+            </div>
+
+            <!-- Right: Summary -->
+            <aside class="summary-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+                    <div style="font-weight:700">Order Summary</div>
+                    <div class="muted" id="itemsCount">1 item</div>
+                </div>
+
+                <div class="summary-row small">
+                    <div>Subtotal</div>
+                    <div id="subtotal">$299.99</div>
+                </div>
+
+                <div class="summary-row small">
+                    <div>Shipping</div>
+                    <div id="shipping">—</div>
+                </div>
+
+                <div class="summary-row small">
+                    <div>Gift wrap</div>
+                    <div id="giftCost">$0.00</div>
+                </div>
+
+                <div style="height:1px;background:var(--border-color);margin:0.75rem 0;border-radius:2px"></div>
+
+                <div class="summary-row">
+                    <div>Total</div>
+                    <div class="total" id="total">$299.99</div>
+                </div>
+
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+
+                <div class="promo">
+                    <input type="text" id="promoCode" placeholder="Promo code" />
+                    <button type="button" onclick="applyPromo()">Apply</button>
+                </div>
+
+                <div style="margin-top:1rem;font-size:.95rem;color:var(--text-light)">
+                    Secure checkout. Free returns within 30 days.
+                </div>
+            </aside>
+        </div>
+
+        <!-- Optional recommended products / continue browsing could go here -->
+    </main>
+
+    <!-- Footer (reused exactly from your homepage; you requested same footer) -->
+ <footer id="foot" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="red">eLite</span>Partz
+                    </div>
+                    <p class="footer-description">Your trusted partner for premium automotive parts and accessories. Quality guaranteed, service excellence delivered.</p>
+                  
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="engine.html">Engine & Drive Train</a></li>
+                        <li><a href="suspension.html">Suspension & Handling</a></li>
+                        <li><a href="brake-wheel.html">Brakes & Wheel</a></li>
+                        <li><a href="interior.html">Interior & Aerodynamics</a></li>
+                        <li><a href="lighting.html">Lighting & Electronics</a></li>
+                    </ul>
+                </div>
+                
+              
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <div class="contact-info">
+                        <p>📞 +1 305-765-1567</p>
+                        <p>✉️ orders@elitepartshelf.com</p>
+                        <p>🕒 Mon-Fri: 8AM-8PM EST<br>Sat-Sun: 9AM-6PM EST</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 eLitePartz. All rights reserved.</p>
+                    
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+
+    <script>
+        
+        // --- Firebase Setup ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyByl4Dx-l-eRlIeFWIcjKZnPzI5Xy3VEmE",
+            authDomain: "car-parts-982c2.firebaseapp.com",
+            projectId: "car-parts-982c2",
+            storageBucket: "car-parts-982c2.appspot.com",
+            messagingSenderId: "197147024479",
+            appId: "1:197147024479:web:474ada8a3d7f8aa3c08fea",
+            measurementId: "G-FWE4BB06WH"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        // Generate or retrieve unique user ID
+        function getUserId() {
+            let userId = localStorage.getItem('userId');
+            if (!userId) {
+                // Generate a unique user ID using timestamp + random string
+                userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('userId', userId);
+                console.log('Generated new user ID:', userId);
+            }
+            return userId;
+        }
+
+        const userId = getUserId();
+
+        // Resolve image stored in cart into a usable src.
+        function resolveImageSrc(img) {
+            // quick fallback
+            if (!img) return 'Image_fx (8).jpg';
+
+            // arrays -> use first element
+            if (Array.isArray(img)) return resolveImageSrc(img[0]);
+
+            // objects -> common nested fields
+            if (typeof img === 'object') {
+                if (img.url) return resolveImageSrc(img.url);
+                if (img.downloadURL) return resolveImageSrc(img.downloadURL);
+                if (img.downloadUrl) return resolveImageSrc(img.downloadUrl);
+                if (img.image) return resolveImageSrc(img.image);
+                if (img.path) return resolveImageSrc(img.path);
+                if (img.base64) {
+                    // remove whitespace/newlines that break data URIs
+                    const b = String(img.base64 || '').replace(/[\r\n\s]+/g, '');
+                    return b.startsWith('data:') ? b : ('data:image/jpeg;base64,' + b.replace(/^\//, ''));
+                }
+                return 'Image_fx (8).jpg';
+            }
+
+            // string handling: sanitize control chars/newlines and trim
+            let s = String(img || '').replace(/[\r\n\t]+/g, '').trim();
+            if (!s) return 'Image_fx (8).jpg';
+
+            // already a data URI -> return as-is
+            if (s.startsWith('data:')) return s;
+
+            // remote URLs
+            if (/^\/\/|^https?:\/\//i.test(s)) return s;
+
+            // explicit base64 marker somewhere in string
+            if (s.indexOf('base64,') !== -1) {
+                // ensure prefix exists
+                return s.startsWith('data:') ? s : ('data:image/jpeg;base64,' + s.split('base64,').pop().replace(/\s+/g,''));
+            }
+
+            // raw base64 without data: prefix (e.g. starts with /9j...)
+            const candidate = s.replace(/\s+/g, '');
+            if (/^(\/9j|4AAQ|iVBOR|R0lG)/.test(candidate)) {
+                const cleaned = candidate.replace(/^\//, '');
+                const mime = cleaned.startsWith('iVBOR') ? 'image/png' : 'image/jpeg';
+                return `data:${mime};base64,${cleaned}`;
+            }
+
+            // long base64-like fallback
+            if (/^[A-Za-z0-9+/=]+$/.test(candidate) && candidate.length > 80) {
+                return 'data:image/jpeg;base64,' + candidate;
+            }
+
+            // otherwise assume it's a normal path/URL
+            try { return encodeURI(s); } catch (e) { return s; }
+        }
+
+        // Create an <img> element inside the thumb container to avoid CSS URL parsing problems with large data URIs
+        function renderThumbImage(containerDiv, rawImage) {
+            const srcCandidate = resolveImageSrc(rawImage || '');
+            const img = document.createElement('img');
+            img.alt = 'Product';
+            img.style.width = '120px';
+            img.style.height = '90px';
+            img.style.objectFit = 'cover';
+            img.style.borderRadius = '6px';
+
+            // Build a small list of attempts (normalized -> encoded -> relative -> images/ filename)
+            const attempts = [];
+            try {
+                const s = String(srcCandidate || '').trim();
+                if (s) attempts.push(s);
+                // encoded variant (handles spaces, parentheses)
+                try { const enc = encodeURI(s); if (enc && enc !== s) attempts.push(enc); } catch(e){}
+                // If looks like a bare filename (no slash, has extension), try relative and images/ folder
+                if (s && !/^[a-z]+:\/\//i.test(s) && !s.startsWith('//') && s.indexOf('/') === -1 && /\.[a-z]{2,4}$/i.test(s)) {
+                    attempts.push('./' + s);
+                    attempts.push('images/' + s);
+                }
+                // If candidate starts with a single leading slash, try both as-is and without leading slash
+                if (s && s.startsWith('/')) {
+                    attempts.push(s.replace(/^\//, ''));
+                }
+            } catch (e) {
+                // fallback single attempt
+                attempts.push('Image_fx (8).jpg');
+            }
+
+            // Deduplicate attempts while preserving order
+            const seen = new Set();
+            const queue = attempts.filter(x => {
+                if (!x || seen.has(x)) return false;
+                seen.add(x);
+                return true;
+            });
+
+            // final fallback
+            queue.push('Image_fx (8).jpg');
+
+            // Try URLs sequentially; onerror will trigger next try
+            let idx = 0;
+            img.onerror = function() {
+                // avoid infinite loop — move to next attempt
+                idx++;
+                if (idx >= queue.length) return;
+                this.src = queue[idx];
+            };
+
+            // start with first attempt
+            if (queue.length) img.src = queue[0];
+
+            // debug: log the first few attempts so you can inspect in console
+            try { console.debug('renderThumbImage attempts for raw=', String(rawImage).slice(0,120), '->', queue.slice(0,4)); } catch (e) {}
+
+            // clear container and append img
+            containerDiv.innerHTML = '';
+            containerDiv.appendChild(img);
+        }
+
+        // Load cart items from Firestore — DOM-based builder avoids template quoting issues
+        async function loadCartItems(){
+            const cartItemsDiv = document.getElementById('cartItems');
+            cartItemsDiv.innerHTML = '<p>Loading...</p>';
+            try {
+                // Get current user ID (may generate new one if needed)
+                const currentUserId = getUserId();
+                // primary: cart collection for current user
+                const snap = await db.collection('cart').where('userId', '==', currentUserId).get();
+                const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                console.debug('cart items for user', currentUserId, items.length);
+ 
+                if (items.length === 0) {
+                    cartItemsDiv.innerHTML = '<div class="empty"><strong>Your cart is empty.</strong><div style="margin-top:.5rem;color:var(--text-light)">Add items to your cart or continue shopping.</div></div>';
+                    const itemsCountEl = document.getElementById('itemsCount');
+                    if (itemsCountEl) itemsCountEl.textContent = '0 items';
+                    const subtotalEl = document.getElementById('subtotal');
+                    if (subtotalEl) subtotalEl.textContent = formatCurrency(0);
+                    const totalEl = document.getElementById('total');
+                    if (totalEl) totalEl.textContent = formatCurrency(0);
+                    return;
+                }
+ 
+                // clear and build DOM nodes
+                cartItemsDiv.innerHTML = '';
+ 
+                items.forEach(item => {
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'cart-item';
+                    itemEl.dataset.price = item.price;
+                    itemEl.dataset.id = item.id;
+ 
+                    const thumb = document.createElement('div');
+                    thumb.className = 'thumb';
+                    thumb.style.minWidth = '120px';
+                    // debug: log raw image and normalized src (short preview)
+                    try { console.debug('cart:item', item.id, 'rawImage=', String(item.image).slice(0,120)); } catch(e){}
+                    // Render an <img> inside the thumb (safer for data URIs)
+                    renderThumbImage(thumb, item.image || item.images || item.imageUrl || '');
+ 
+                    const details = document.createElement('div');
+                    details.className = 'item-details';
+ 
+                    const title = document.createElement('div');
+                    title.className = 'item-title';
+                    title.textContent = item.name;
+ 
+                    const meta = document.createElement('div');
+                    meta.className = 'item-meta';
+                    meta.textContent = `Category: ${item.category || ''}`;
+ 
+                    const bottomRow = document.createElement('div');
+                    bottomRow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;margin-top:.5rem';
+ 
+                    const priceQty = document.createElement('div');
+                    priceQty.className = 'price-qty-row';
+                    priceQty.style.gap = '1rem';
+                    const priceEl = document.createElement('div');
+                    priceEl.className = 'item-price';
+                    priceEl.id = `price-${item.id}`;
+                    priceEl.textContent = formatCurrency(item.price || 0);
+                    priceQty.appendChild(priceEl);
+ 
+                    const rightCol = document.createElement('div');
+                    rightCol.style.cssText = 'display:flex;flex-direction:column;align-items:flex-end;gap:.5rem';
+ 
+                    const qtyControls = document.createElement('div');
+                    qtyControls.className = 'qty-controls';
+                    qtyControls.setAttribute('aria-label','Quantity selector');
+ 
+                    const btnDec = document.createElement('button');
+                    btnDec.type = 'button';
+                    btnDec.className = 'qty-decrease';
+                    btnDec.dataset.target = item.id;
+                    btnDec.textContent = '-';
+ 
+                    const input = document.createElement('input');
+                    input.type = 'number';
+                    input.min = 1;
+                    input.value = item.qty || 1;
+                    input.className = 'qty-input';
+                    input.dataset.target = item.id;
+ 
+                    const btnInc = document.createElement('button');
+                    btnInc.type = 'button';
+                    btnInc.className = 'qty-increase';
+                    btnInc.dataset.target = item.id;
+                    btnInc.textContent = '+';
+ 
+                    qtyControls.appendChild(btnDec);
+                    qtyControls.appendChild(input);
+                    qtyControls.appendChild(btnInc);
+ 
+                    const removeLink = document.createElement('div');
+                    removeLink.className = 'remove-link';
+                    removeLink.textContent = 'Remove';
+                    removeLink.dataset.id = item.id;
+                    removeLink.style.cursor = 'pointer';
+                    removeLink.onclick = () => removeItem(item.id);
+ 
+                    rightCol.appendChild(qtyControls);
+                    rightCol.appendChild(removeLink);
+ 
+                    bottomRow.appendChild(priceQty);
+                    bottomRow.appendChild(rightCol);
+ 
+                    details.appendChild(title);
+                    details.appendChild(meta);
+                    details.appendChild(bottomRow);
+ 
+                    itemEl.appendChild(thumb);
+                    itemEl.appendChild(details);
+                    cartItemsDiv.appendChild(itemEl);
+                });
+ 
+                // recalc totals after DOM built
+                recalcTotals();
+            } catch (err) {
+                console.error('loadCartItems error', err);
+                cartItemsDiv.innerHTML = '<div class="empty"><strong>Error loading cart.</strong></div>';
+            }
+        }
+
+        function formatCurrency(v){
+            return `$${v.toFixed(2)}`;
+        }
+
+        function recalcTotals(){
+             const items = document.querySelectorAll('.cart-item');
+             let subtotal = 0;
+             let itemCount = 0;
+             items.forEach(it => {
+                 const price = parseFloat(it.getAttribute('data-price')) || 0;
+                 const id = it.getAttribute('data-id');
+                 const qtyInput = it.querySelector('.qty-input');
+                 const qty = Math.max(1, Number(qtyInput.value) || 1);
+                 subtotal += price * qty;
+                 itemCount += qty;
+             });
+             const giftWrapChecked = document.getElementById('giftWrap').checked;
+             const giftCost = giftWrapChecked ? 4.99 : 0;
+             document.getElementById('giftCost').textContent = formatCurrency(giftCost);
+             document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+             const total = subtotal + giftCost;
+             document.getElementById('total').textContent = formatCurrency(total);
+             document.getElementById('itemsCount').textContent = itemCount + (itemCount === 1 ? ' item' : ' items');
+         }
+
+         // Quantity controls
+         document.addEventListener('click', function(e){
+             if(e.target.matches('.qty-increase') || e.target.matches('.qty-decrease')){
+                 const id = e.target.getAttribute('data-target');
+                 const input = document.querySelector(`.qty-input[data-target="${id}"]`);
+                 if(!input) return;
+                 let val = Number(input.value) || 1;
+                 if(e.target.classList.contains('qty-increase')) val++;
+                 else val = Math.max(1, val - 1);
+                 input.value = val;
+                 recalcTotals();
+                 // Update Firestore with new qty for current user
+                const currentUserId = getUserId();
+                db.collection('cart').doc(id).update({ qty: val, userId: currentUserId }).catch(()=>{});
+             }
+         });
+
+         // Manual input change
+         document.addEventListener('change', function(e){
+             if(e.target.matches('.qty-input')){
+                 if(Number(e.target.value) < 1 || isNaN(Number(e.target.value))) e.target.value = 1;
+                 recalcTotals();
+                 const id = e.target.getAttribute('data-target');
+                 const currentUserId = getUserId();
+                db.collection('cart').doc(id).update({ qty: Number(e.target.value), userId: currentUserId }).catch(()=>{});
+             }
+         });
+
+         // Gift wrap toggle
+         const giftWrapEl = document.getElementById('giftWrap');
+         if (giftWrapEl) giftWrapEl.addEventListener('change', recalcTotals);
+
+         // Remove item
+        function removeItem(id){
+            const currentUserId = getUserId();
+            // Verify the item belongs to current user before deleting
+            db.collection('cart').doc(id).get().then(doc => {
+                if (doc.exists && doc.data().userId === currentUserId) {
+                    return db.collection('cart').doc(id).delete();
+                } else {
+                    console.warn('Item does not belong to current user');
+                    return Promise.resolve();
+                }
+            }).then(() => {
+                loadCartItems();
+            }).catch(err => {
+                console.error('Error removing item:', err);
+                loadCartItems();
+            });
+        }
+
+         // Promo code (simple mock)
+         function applyPromo(){
+             const code = document.getElementById('promoCode').value.trim();
+             if(!code){ alert('Please enter a promo code.'); return; }
+             const subtotalEl = document.getElementById('subtotal');
+             let subtotal = parseFloat(subtotalEl.textContent.replace('$','')) || 0;
+             if(code.toUpperCase() === 'SAVE10'){
+                 const discount = subtotal * 0.10;
+                 subtotal -= discount;
+                 alert('Promo applied: 10% off');
+                 document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+                 const giftCost = parseFloat(document.getElementById('giftCost').textContent.replace('$','')) || 0;
+                 const total = subtotal + giftCost;
+                 document.getElementById('total').textContent = formatCurrency(total);
+             } else {
+                 alert('Invalid or expired promo code.');
+             }
+         }
+
+         function checkout(){
+             // Navigate directly to checkout page without an alert
+             window.location.href = 'checkout.html';
+         }
+
+         // Initialize cart on load
+         document.addEventListener('DOMContentLoaded', function(){
+             loadCartItems();
+         });
+     </script>
+</body>
+</html>

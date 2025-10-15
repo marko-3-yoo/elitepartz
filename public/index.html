@@ -1,0 +1,3144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>eLitePartz - Premium Automotive Parts & Accessories</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #dc2626;
+            --primary-red-dark: #b91c1c;
+            --accent-green: #10b981;
+            --dark-bg: #1f2937;
+            --light-gray: #f9fafb;
+            --medium-gray: #6b7280;
+            --border-color: #e5e7eb;
+            --text-dark: #111827;
+            --text-light: #6b7280;
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: white;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Enhanced Header with sharp edges */
+        .header {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            box-shadow: var(--shadow-lg);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: 2rem;
+            padding: 1.25rem 0;
+        }
+
+        /* Updated logo branding to eLitePartz */
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: white;
+            display: flex;
+            align-items: center;
+            
+            white-space: nowrap;
+        }
+
+        .logo .red {
+            color: var(--primary-red);
+        }
+
+        .logo::before {
+            content: "🔧";
+            font-size: 2rem;
+        }
+
+        /* Sharp-edged search section */
+        .search-section {
+            display: flex;
+            align-items: center;
+            background: white;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            max-width: 600px;
+            width: 100%;
+            height: 60px;
+        }
+
+        .category-dropdown {
+            position: relative;
+        }
+
+        .category-btn {
+            background: var(--light-gray);
+            border: none;
+            padding: 1rem 1.25rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-width: 140px;
+            color: var(--text-light);
+            transition: all 0.2s ease;
+            height: 100%;
+        }
+
+        .category-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .search-bar {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+            background: white;
+        }
+
+        .search-btn {
+            background: var(--primary-red);
+            border: none;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            color: white;
+            font-size: 1.125rem;
+            transition: all 0.2s ease;
+            height: 100%;
+            display: flex; /* Added for spinner alignment */
+            align-items: center; /* Added for spinner alignment */
+            justify-content: center; /* Added for spinner alignment */
+            position: relative; /* Needed for spinner positioning */
+        }
+
+        /* Added spinner animation for search button */
+        .search-spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .search-btn:hover {
+            background: var(--primary-red-dark);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .icon-btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 0.75rem;
+            cursor: pointer;
+            font-size: 1.25rem;
+            color: white;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--primary-red);
+            transform: translateY(-2px);
+        }
+        .icon-btn2 {
+            position: relative;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            padding: 0.75rem;
+            cursor: pointer;
+            font-size: 1.25rem;
+            color: white;
+            transition: all 0.2s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .icon-btn2:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: var(--primary-red);
+            transform: translateY(-2px);
+        }
+
+        .icon-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--primary-red);
+            color: white;
+            width: 20px;
+            height: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+
+        /* Enhanced Navigation */
+        .nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            position: relative;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary-red);
+            color: white;
+        }
+
+        .nav-link.home {
+            background: var(--primary-red);
+            color: white;
+        }
+
+        /* Enhanced Main Content */
+        .main-content {
+            margin: 2rem 0;
+        }
+
+        .new {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .content-area {
+            background: white;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+        }
+        /* Hero overlay: professional, readable, responsive */
+        .hero-overlay {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            bottom: 6%;
+            z-index: 20;
+            max-width: 980px;
+            width: calc(100% - 2rem);
+            background: linear-gradient(90deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.40) 100%);
+            color: #ffffff;
+            padding: 1.25rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            opacity: 0;
+            transform-origin: bottom center;
+            transition: opacity .36s ease, transform .36s ease;
+        }
+        .hero-overlay.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        .hero-title {
+            font-size: 1.75rem;
+            line-height: 1.05;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            color: #fff;
+            text-shadow: 0 4px 18px rgba(0,0,0,0.6);
+        }
+        .hero-subtitle {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.92);
+            margin-top: 2px;
+        }
+        .hero-cta {
+            margin-top: 0.75rem;
+            align-self: flex-start;
+            background: #ffffff;
+            color: #111827;
+            padding: 0.5rem 0.9rem;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            transition: transform .12s ease, box-shadow .12s ease;
+        }
+        .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.2); }
+
+        @media (max-width: 768px) {
+            .hero-overlay { bottom: 4%; padding: 1rem; width: calc(100% - 1rem); }
+            .hero-title { font-size: 1.25rem; }
+            .hero-subtitle { font-size: 0.9rem; }
+            .hero-cta { padding: 0.45rem 0.7rem; font-size: 0.9rem; }
+        }
+
+        .slider-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            transition: opacity 0.5s ease;
+        }
+
+        .slider-image.active {
+            display: block;
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            width: 3.5rem;
+            height: 3.5rem;
+            cursor: pointer;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            z-index: 10;
+            box-shadow: var(--shadow-md);
+        }
+
+        .slider-btn:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .slider-btn.prev { left: 1.5rem; }
+        .slider-btn.next { right: 1.5rem; }
+
+        /* Enhanced Products Section with sharp edges */
+        .products-section {
+            margin: 3rem 0;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* make the primary years-of-experience stat more visible */
+        .about-stats .featured-stat .stat-number {
+            font-size: 3rem;
+            color: var(--primary-red);
+        }
+
+        .highlight {
+            color: var(--primary-red);
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-light);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Sharp-edged product cards */
+        .product-card {
+            background: white;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(0,0,0,0.1), transparent);
+        }
+
+        .new-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--accent-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 5;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+        .product-description {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-red);
+        }
+
+        .view-all-btn {
+            background: linear-gradient(135deg, var(--accent-green) 0%, #059669 100%);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .view-all-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Enhanced Features Section */
+        .features {
+            background: linear-gradient(135deg, var(--light-gray) 0%, #f3f4f6 100%);
+            padding: 4rem 0;
+            margin-top: 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            background: white;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-red);
+            background: rgba(220, 38, 38, 0.1);
+            padding: 1rem;
+            min-width: 5rem;
+            text-align: center;
+        }
+
+        .feature-content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-content p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* Enhanced Reviews Section */
+        .review-stats-section {
+            background: white;
+            padding: 4rem 0;
+            margin: 4rem 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .review-stats-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .review-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .review-stat {
+            padding: 1.5rem;
+            background: var(--light-gray);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .see-reviews-link {
+            display: inline-block;
+            background: var(--primary-red);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+        }
+
+        .see-reviews-link:hover {
+            background: var(--primary-red-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Enhanced About Section */
+        .about-section {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        /* Enhanced Footer */
+        .footer {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+            padding: 4rem 0 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo .red {
+            color: var(--primary-red);
+        }
+
+        .footer-description {
+            color: #d1d5db;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary-red);
+            transform: translateY(-2px);
+        }
+
+        .footer-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .contact-info p {
+            color: #d1d5db;
+            margin-bottom: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #374151;
+            padding: 1.5rem 0;
+        }
+
+        .footer-bottom-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #9ca3af;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--primary-red);
+        }
+
+        /* Fixed dropdown positioning and styling */
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            min-width: 220px;
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            overflow: hidden;
+            top: 100%;
+            left: 0;
+            border: 1px solid var(--border-color);
+            margin-top: 2px;
+        }
+
+        .dropdown-content.show {
+            display: block;
+            animation: fadeInDown 0.3s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dropdown-content a {
+            color: var(--text-light);
+            padding: 1rem 1.25rem;
+            text-decoration: none;
+            display: block;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .dropdown-content a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown-content a:hover {
+            background: var(--light-gray);
+            color: var(--primary-red);
+        }
+
+        /* Modal styles */
+        .product-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Updated modal styles to support image gallery with thumbnails */
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 500px;
+        }
+
+        .modal-image-section {
+            background: #f9fafb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+            position: relative;
+            gap: 1.5rem;
+        }
+
+        .modal-main-image-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+
+        .modal-product-image {
+            max-width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            box-shadow: var(--shadow-md);
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-thumbnail-gallery {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+
+        .modal-thumbnail {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .modal-thumbnail:hover {
+            border-color: var(--text-light);
+            transform: scale(1.05);
+        }
+
+        .modal-thumbnail.active {
+            border-color: var(--primary-red);
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-content {
+            position: relative;
+            background-color: white;
+            margin: 5% auto;
+            width: 90%;
+            max-width: 900px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.875rem;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--light-gray);
+        }
+
+        .modal-brand {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-close {
+            background: #f3f4f6;
+            border: none;
+            width: 2.5rem;
+            height: 2.5rem;
+            cursor: pointer;
+            font-size: 1.25rem;
+            color: #6b7280;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-close:hover {
+            background: #e5e7eb;
+            color: var(--text-light);
+        }
+
+        .modal-body {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 400px;
+        }
+
+        .modal-image-section {
+            background: #f9fafb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.5rem;
+            position: relative;
+        }
+
+        .modal-product-image {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-details-section {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .modal-product-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+
+        .modal-product-model {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-product-specs {
+            margin-bottom: 2rem;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .spec-value {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .modal-price {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--primary-red);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-add-cart {
+            background: var(--dark-bg);
+            color: white;
+        }
+
+        .btn-add-cart:hover {
+            background: #111827;
+            transform: translateY(-2px);
+        }
+
+        .btn-buy-now {
+            background: var(--primary-red);
+            color: white;
+        }
+
+        .btn-buy-now:hover {
+            background: var(--primary-red-dark);
+            transform: translateY(-2px);
+        }
+
+        .modal-wishlist {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: white;
+            border: 2px solid #f3f4f6;
+            width: 3rem;
+            height: 3rem;
+            cursor: pointer;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .modal-wishlist:hover {
+            border-color: var(--primary-red);
+            color: var(--primary-red);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.75rem;
+            color: white;
+        }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 1.25rem;
+            }
+        }
+
+        /* Enhanced mobile view with 2x2 product grid and improved header */
+        @media (max-width: 768px) {
+            /* Improved mobile header layout */
+            .header-top {
+                grid-template-columns: 1fr auto;
+                gap: 1rem;
+                padding: 1rem 0;
+                align-items: center;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+                grid-column: 1;
+            }
+
+            .logo::before {
+                font-size: 1.6rem;
+            }
+
+            .header-icons {
+                grid-column: 2;
+                justify-self: end;
+                margin-top: 0;
+            }
+
+            .icon-btn {
+                padding: 0.6rem;
+                font-size: 1.1rem;
+            }
+
+            .icon-badge {
+                width: 18px;
+                height: 18px;
+                font-size: 0.7rem;
+                top: -6px;
+                right: -6px;
+            }
+
+            .search-section {
+                width: 100%;
+                max-width: none;
+                grid-column: 1 / -1;
+            }
+
+            .main-content {
+                margin: 1.5rem 0;
+            }
+
+            .slider-container {
+                height: 300px;
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--dark-bg);
+                box-shadow: var(--shadow-lg);
+            }
+
+            .nav-menu.show { 
+                display: flex; 
+            }
+            
+            .mobile-menu-btn { 
+                display: block; 
+            }
+
+            /* 2x2 product grid for mobile */
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            /* Show only first 4 products on mobile (2 rows x 2 columns) */
+            .product-card:nth-child(n+5) {
+                display: none;
+            }
+
+            .product-image {
+                height: 160px;
+            }
+
+            .product-info {
+                padding: 0.75rem;
+            }
+
+            .product-title {
+                font-size: 0.9rem;
+                margin-bottom: 0.5rem;
+                line-height: 1.3;
+            }
+
+            .product-description {
+                font-size: 0.75rem;
+                margin-bottom: 0.5rem;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            .product-price {
+                font-size: 1.1rem;
+            }
+
+            .new-badge {
+                padding: 0.3rem 0.6rem;
+                font-size: 0.65rem;
+                top: 0.5rem;
+                right: 0.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .section-title { 
+                font-size: 1.75rem; 
+            }
+
+            .section-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-stats {
+                justify-content: center;
+                gap: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+
+            .footer-bottom-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .footer-bottom-links {
+                justify-content: center;
+            }
+
+            .review-stats {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 1rem;
+            }
+
+            .review-stat {
+                padding: 1rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            /* Added mobile responsive styles for modal image gallery */
+            @media (max-width: 768px) {
+                .modal-content {
+                    width: 95%;
+                    margin: 2% auto;
+                    max-height: 95vh;
+                    overflow-y: auto;
+                }
+
+                .modal-body {
+                    grid-template-columns: 1fr;
+                    min-height: auto;
+                }
+
+                .modal-image-section {
+                    padding: 1.5rem;
+                    min-height: 300px;
+                }
+
+                .modal-product-image {
+                    max-height: 250px;
+                }
+
+                .modal-thumbnail {
+                    width: 60px;
+                    height: 60px;
+                }
+
+                .modal-details-section {
+                    padding: 1.5rem;
+                }
+
+                .modal-product-title {
+                    font-size: 1.25rem;
+                }
+
+                .modal-price {
+                    font-size: 1.75rem;
+                }
+
+                .modal-actions {
+                    flex-direction: column;
+                }
+
+                .modal-btn {
+                    width: 100%;
+                }
+            }
+
+            @media (max-width: 480px) {
+                .modal-thumbnail {
+                    width: 50px;
+                    height: 50px;
+                }
+
+                .modal-thumbnail-gallery {
+                    gap: 0.5rem;
+                }
+            }
+        }
+
+        /* Extra refinements for smaller mobile screens (iPhone 12, etc.) */
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 1.25rem;
+            }
+
+            .logo::before {
+                font-size: 1.4rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.875rem;
+            }
+
+            .slider-container {
+                height: 250px;
+            }
+
+            .slider-btn {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1rem;
+            }
+
+            .slider-btn.prev { left: 0.5rem; }
+            .slider-btn.next { right: 0.5rem; }
+
+            .products-grid {
+                gap: 0.5rem;
+            }
+
+            .product-image {
+                height: 140px;
+            }
+
+            .product-info {
+                padding: 0.6rem;
+            }
+
+            .product-title {
+                font-size: 0.85rem;
+            }
+
+            .product-description {
+                font-size: 0.7rem;
+            }
+
+            .product-price {
+                font-size: 1rem;
+            }
+
+            .view-all-btn {
+                padding: 0.875rem 2rem;
+                font-size: 0.9rem;
+            }
+
+            .feature {
+                padding: 1.5rem;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .feature-icon {
+                font-size: 2.5rem;
+                min-width: 4rem;
+            }
+        }
+
+        /* Fine-tuning for very small screens (iPhone SE, etc.) */
+        @media (max-width: 420px) {
+            .header-top {
+                grid-template-columns: 1fr auto;
+                gap: 0.75rem;
+                padding: 0.75rem 0;
+            }
+            
+            .logo {
+                font-size: 1.15rem;
+            }
+            
+            .logo::before {
+                font-size: 1.3rem;
+            }
+            
+            .header-icons {
+                gap: 0.5rem;
+            }
+            
+            .icon-btn {
+                padding: 0.5rem;
+                font-size: 1rem;
+            }
+            
+            .icon-badge {
+                width: 16px;
+                height: 16px;
+                font-size: 0.65rem;
+                top: -5px;
+                right: -5px;
+            }
+            
+            .mobile-menu-btn {
+                font-size: 1.25rem;
+                padding: 0.5rem;
+            }
+
+            .search-bar {
+                padding: 0.875rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .search-btn {
+                padding: 0.875rem 1.25rem;
+            }
+
+            .section-title {
+                font-size: 1.35rem;
+            }
+
+            .products-grid {
+                gap: 0.4rem;
+            }
+
+            .product-image {
+                height: 130px;
+            }
+
+            .new-badge {
+                padding: 0.25rem 0.5rem;
+                font-size: 0.6rem;
+                top: 0.5rem;
+                right: 0.5rem;
+            }
+        }
+
+        /* Added search results specific styling for better mobile presentation */
+        /* Search results button styling */
+        .search-result-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-search-cart,
+        .btn-search-details,
+        .btn-search-order {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .btn-search-cart {
+            background: var(--dark-bg);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-search-cart:hover {
+            background: #111827;
+        }
+
+        .btn-search-details {
+            background: var(--accent-green);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-search-details:hover {
+            background: #059669;
+        }
+
+        .btn-search-order {
+            background: var(--primary-red);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-search-order:hover {
+            background: var(--primary-red-dark);
+        }
+
+        /* Show text on desktop */
+        .btn-cart-icon {
+            display: none;
+        }
+
+        .btn-cart-text {
+            display: inline;
+        }
+
+        /* Mobile: show icon instead of text for Add to Cart */
+        @media (max-width: 768px) {
+            .btn-cart-icon {
+                display: inline;
+                font-size: 1.1rem;
+            }
+
+            .btn-cart-text {
+                display: none;
+            }
+
+            .btn-search-cart,
+            .btn-search-details {
+                padding: 0.6rem;
+                min-width: 44px;
+            }
+
+            .btn-search-order {
+                font-size: 0.8rem;
+                padding: 0.5rem 0.75rem;
+            }
+
+            .search-result-actions {
+                gap: 0.4rem;
+            }
+
+            /* Improve search result card spacing on mobile */
+            #searchResultsSection .product-card {
+                display: block !important;
+            }
+
+            #searchResultsSection .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.75rem;
+            }
+
+            #searchResultsSection .product-info {
+                padding: 0.75rem;
+            }
+
+            #searchResultsSection .product-title {
+                font-size: 0.85rem;
+                line-height: 1.3;
+                margin-bottom: 0.4rem;
+            }
+
+            #searchResultsSection .product-description {
+                font-size: 0.7rem;
+                margin-bottom: 0.5rem;
+                display: -webkit-box;
+                -webkit-line-clamp: 2;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+
+            #searchResultsSection .product-price {
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .btn-search-cart,
+            .btn-search-details {
+                padding: 0.5rem;
+                min-width: 40px;
+            }
+
+            #searchResultsSection .products-grid {
+                gap: 0.5rem;
+            }
+
+            #searchResultsSection .product-image {
+                height: 140px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            #searchResultsSection .product-image {
+                height: 130px;
+            }
+
+            #searchResultsSection .product-info {
+                padding: 0.6rem;
+            }
+        }
+
+        /* Overriding button styles to match the provided updates */
+        .search-result-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center; /* Center buttons on mobile */
+        }
+
+        .search-result-btn {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .see-details-btn {
+            background: var(--accent-green);
+            color: white;
+            flex: 1; /* Take up available space */
+        }
+        .see-details-btn:hover {
+            background: #059669;
+        }
+
+        .add-to-cart-btn {
+            background: var(--dark-bg);
+            color: white;
+            flex: 1; /* Take up available space */
+        }
+        .add-to-cart-btn:hover {
+            background: #111827;
+        }
+
+        .cart-icon {
+            font-size: 1.1rem; /* Adjust icon size if needed */
+        }
+
+        .cart-text {
+            display: inline; /* Default to showing text */
+        }
+
+        /* Mobile: Show icon only for Add to Cart if needed */
+        @media (max-width: 768px) {
+            .add-to-cart-btn .cart-icon {
+                display: inline;
+            }
+            .add-to-cart-btn .cart-text {
+                display: none;
+            }
+            .search-result-btn {
+                padding: 0.6rem; /* Adjust padding for icon-only buttons */
+                min-width: 44px;
+            }
+            .search-result-actions {
+                gap: 0.4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .add-to-cart-btn {
+                padding: 0.5rem;
+                min-width: 40px;
+            }
+            .search-result-actions {
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-top">
+                <!-- Updated logo text to eLitePartz -->
+                <div class="logo">
+                    <span class="red">eLite</span>Partz
+                </div>
+                
+                <!-- wishlist removed; keep only cart -->
+                <div class="header-icons">
+                    <button class="icon-btn" title="Shopping Cart" aria-label="Cart">
+                        🛒
+                        <span class="icon-badge">0</span>
+                    </button>
+                </div>
+                
+                <!-- Moved search section inside header-top for better mobile layout -->
+                <div class="search-section">
+                    <input type="text" class="search-bar" placeholder="Search car parts, part numbers...">
+                    <!-- Added id to search button for spinner control -->
+                    <button class="search-btn" id="searchButton" onclick="performSearch()">
+                        <img src="icons8-search-50.png" alt="" style="height: 40px;width: auto;" id="searchIcon">
+                    </button>
+                    <!-- </CHANGE> -->
+                </div>
+            </div>
+        </div>
+        
+        <nav class="nav">
+            <div class="container">
+                <div class="nav-container">
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+                    <ul class="nav-menu" id="navMenu">
+                        <li class="nav-item">
+                            <a href="#" class="nav-link home">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#reviews" class="nav-link">Reviews</a>
+                        </li>
+                        <li class="nav-item">
+                            <!-- changed: use a data-dropdown attribute and remove inline onclick -->
+                            <a href="#" class="nav-link" data-dropdown="featuresDropdown" aria-expanded="false">
+                                Parts ▼
+                            </a>
+                            <div class="dropdown-content" id="featuresDropdown">
+                                <a href="engine.html">Engine & Drive Train</a>
+                                <a href="suspension.html">Suspension & Handling</a>
+                                <a href="brake-wheel.html">Brakes & Wheel</a>
+                                <a href="lighting.html">Lighting & Electrical</a>
+                                <a href="interior.html">Interior & Aerodynamics</a>
+                                <a href="exhaust.html">Exhaust System</a>
+                                <a href="exterior.html">Exterior & Aerodynamics</a>
+                            </div>
+                        </li>
+                      
+                        <li class="nav-item">
+                            <a href="#about" class="nav-link">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#foot" class="nav-link">Contact Us</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            
+            <div class="main-content">
+                <!-- Removed duplicate search section from here since it's now in header -->
+                <div class="content-area">
+                    
+                    <div class="slider-container">
+                        <img src="Image_fx (1).jpg" alt="Professional auto parts warehouse" class="slider-image active" data-subtitle="Premium Automotive Parts & Accessories">
+                        <img src="Image_fx (2).jpg" alt="High-performance engine parts" class="slider-image" data-subtitle="High-performance Engine Parts">
+                        <img src="Image_fx (3).jpg" alt="Premium brake system components" class="slider-image" data-subtitle="Brake Systems & Components">
+                        <img src="Image_fx (4).jpg" alt="Professional automotive tools" class="slider-image" data-subtitle="Tools & Workshop Gear">
+                        <!-- Hero overlay (keeps welcome message visible and readable over slides) -->
+                        <!-- show immediately to avoid appearing delay on reload -->
+                        <div class="hero-overlay show" aria-hidden="false">
+                            <div class="hero-title">Welcome to eLitePartz</div>
+                            <div class="hero-subtitle">Premium Automotive Parts & Accessories</div>
+                            <button class="hero-cta" onclick="document.querySelector('.products-section')?.scrollIntoView({behavior:'smooth'})">Shop Best Sellers</button>
+                        </div>
+                        
+                        <button class="slider-btn prev" onclick="changeSlide(-1)">‹</button>
+                        <button class="slider-btn next" onclick="changeSlide(1)">›</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+   <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Best <span class="highlight">Sellers</span></h2>
+                <p class="section-subtitle">Discover our premium selection of OEM and aftermarket automotive parts</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('bst1.jpeg');"></div>
+                    <div class="new-badge">New</div>
+                    <div class="product-info">
+                        <div class="product-title">Chevy Colorado REDLINE OEM wheels</div>
+                        <div class="product-description">18" Chevy Colorado REDLINE OEM wheels rims 5747 5818 tires 2019 2020 2021 2022</div>
+                        <div class="product-price">$799.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Chevy Colorado REDLINE OEM wheels', 'Chevy Colorado REDLINE OEM wheels rims 5747 5818 tires 2019 2020 2021 2022', '$799.99', 'bst2.jpeg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Premium LED Headlight Assembly', 799.99, 'bst2.jpeg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('bst3.jpeg')"></div>
+                    <div class="new-badge">Hot</div>
+                    <div class="product-info">
+                        <div class="product-title">Toyota 86 Carbon Fiber Steering Wheel</div>
+                        <div class="product-description">Every angle highlights its premium carbon fiber texture and detailed craftsmanship.</div>
+                        <div class="product-price">$329.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Toyota 86 Carbon Fiber Steering Wheel', 'Ventilated brake discs for enhanced stopping power and heat dissipation', '$329.99', 'bst4.jpeg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Performance Brake Disc Set', 189.99, 'Image_fx (9).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('bst5.jpg');"></div>
+                    <div class="new-badge">Sale</div>
+                    <div class="product-info">
+                        <div class="product-title">RECARO DYNAMIC SERIES SPORTSTER CS DRIVER SEAT</div>
+                        <div class="product-description">IN VINYL BLACK / SUEDE GREY. The RECARO Sportster CS blends the comfort of a sports seat with the performance of a racing shell</div>
+                        <div class="product-price">$999.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('RECARO DYNAMIC SERIES SPORTSTER CS DRIVER SEAT', 'OEM-quality turbocharger for improved engine performance', '$999.99', 'bst6.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Turbocharger Assembly', 899.99, 'Image_fx (9).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('wheel1.jpeg');"></div>
+                    <div class="new-badge">New</div>
+                    <div class="product-info">
+                        <div class="product-title">Arkon Apollo wheels with 33x12.5r20 Kelfire DMR RT tires.</div>
+                        <div class="product-description">51 offset. 6x5.5 bolt pattern will fit a Tahoe, Yukon, Suburban, Avalanche, Silverado/ Sierra/ Ram 1500, Colorado, Canyon, Bronco, Ranger, Wagoneer, Titan, 4Runner, Tundra, Tacoma, etc.</div>
+                        <div class="product-price">$749.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Arkon Apollo wheels with 33x12.5r20 Kelfire DMR RT tires','', '$749.99', 'wheel2.jpeg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Sport Suspension Kit', 749.99, 'Image_fx (9).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+           
+        </div>
+    </section>
+    
+   
+     <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Brakes <span class="highlight">& Wheels</span></h2>
+                <p class="section-subtitle">Discover our premium selection of OEM and aftermarket automotive parts</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('13b.jpg');"></div>
+                    <div class="new-badge">New</div>
+                    <div class="product-info">
+                        <div class="product-title">Set of Gram Lights 57DR wheels in Eternal Blue Pearl</div>
+                        <div class="product-description">These wheels are 17x9 with a +38 offset and a 5x100 bolt pattern—perfect 
+                            for FRS, BRZ, 86, and 2002–2007 or 2011–2014 WRX models</div>
+                        <div class="product-price">$1199.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Set of Gram Lights 57DR wheels in Eternal Blue Pearl', 'High-performance LED headlights with adaptive lighting technology', '$1199.99', '13c.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Premium LED Headlight Assembly', 299.99, 'Image_fx (9).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('14a.jpg')"></div>
+                    <div class="new-badge">Hot</div>
+                    <div class="product-info">
+                        <div class="product-title">Endless brake caliper kit for 86/BRZ</div>
+                        <div class="product-description">The front features the M4 kit with 326mm rotors, and the rear comes with the S2 kit and 316mm rotors.</div>
+                        <div class="product-price">$1299.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Endless brake caliper kit for 86/BRZ', 'Ventilated brake discs for enhanced stopping power and heat dissipation', '$1299.99', '14b.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Performance Brake Disc Set', 189.99, 'Image_fx (9).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('11.jpg');"></div>
+                    <div class="new-badge">Sale</div>
+                    <div class="product-info">
+                        <div class="product-title">Set of 4 Rays GramLights XR Series performance wheels</div>
+                        <div class="product-description">Sized 18x8.5 with a dual stud pattern of 5x114.3 and 5x112. 
+                            They come fitted with 235/40ZR18 tyres, which still have approximately 95% tread remaining</div>
+                        <div class="product-price">$1299.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Set of 4 Rays GramLights XR Series performance wheels', 'OEM-quality turbocharger for improved engine performance', '$1299.99', '11b.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Turbocharger Assembly', 899.99, 'Image_fx (9).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('15a.jpg');"></div>
+                    <div class="new-badge">New</div>
+                    <div class="product-info">
+                        <div class="product-title">Brembo big brake kit for GT86, GR86, BRZ, and FRS</div>
+                        <div class="product-description">This complete kit includes STI Brembo calipers professionally modified for proper piston stagger, 
+                            offering improved performance over OEM Performance Package Brembos</div>
+                        <div class="product-price">$1299.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Brembo big brake kit for GT86, GR86, BRZ, and FRS', 'Adjustable coilover suspension system for improved handling', '$1299.99', '15b.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Sport Suspension Kit', 749.99, 'Image_fx (9).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button onclick="window.location.href = 'brake-wheel.html'" class="view-all-btn">View All Products</button>
+            </div>
+        </div>
+    </section>
+    <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Lighting <span class="highlight">& Electrical</span></h2>
+                <p class="section-subtitle">Discover our premium selection of OEM and aftermarket automotive parts</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('55c.jpg')"></div>
+                    <div class="new-badge">New</div>
+                    <div class="product-info">
+                        <div class="product-title">HRS Elite Series LED Tail Lights for 2022-2023 Toyota GR86 and Subaru BRZ</div>
+                        <div class="product-description">These lights are in excellent condition, ready to transform your vehicle's appearance with a distinct and modern LED signature. 
+                            They offer a direct-fit solution that enhances visibility</div>
+                        <div class="product-price">$449.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('HRS Elite Series LED Tail Lights for 2022-2023 Toyota GR86 and Subaru BRZ', 'High-performance LED headlights with adaptive lighting technology', '$449.99', '55b.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Premium LED Headlight Assembly', 449.99, '55b.jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('53a.jpg');"></div>
+                    <div class="new-badge">Hot</div>
+                    <div class="product-info">
+                        <div class="product-title">VLAND Smoked Clear Sequential Taillights for FR-S, BRZ, and 86</div>
+                        <div class="product-description">Brand-new set of VLAND Smoked Clear Sequential Taillights. These lights are still in their original box, 
+                            only opened briefly for pictures, meaning they're absolutely pristine and ready for installation.</div>
+                        <div class="product-price">$399.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('VLAND Smoked Clear Sequential Taillights for FR-S, BRZ, and 86', 'Ventilated brake discs for enhanced stopping power and heat dissipation', '$399.99', '53b.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Performance Brake Disc Set', 189.99, 'Image_fx (12).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('56a.jpg');"></div>
+                    <div class="new-badge">Sale</div>
+                    <div class="product-info">
+                        <div class="product-title">GT86 / FR-S / BRZ Track Box with Illuminated Switches</div>
+                        <div class="product-description">This essential tool for performance driving works flawlessly and without issues, providing direct command over several key vehicle functions. 
+                            It allows you to completely disable traction control, effectively performing the "pedal dance" with a simple switch.</div>
+                        <div class="product-price">$259.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('GT86 / FR-S / BRZ Track Box with Illuminated Switches', 'OEM-quality turbocharger for improved engine performance', '$259.99', '56b.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Turbocharger Assembly', 899.99, 'Image_fx (12).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('59a.jpg');"></div>
+                    <div class="new-badge">New</div>
+                    <div class="product-info">
+                        <div class="product-title">OEM Reverse Light / Third Brake Light for Scion FR-S, Toyota 86, and Subaru BRZ</div>
+                        <div class="product-description">This unit originally came from a 2013 Scion FR-S, and it's fully 
+                            compatible with all 2012 to 2016 Subaru BRZ and Toyota 86 models, ensuring a perfect fit and seamless integration.</div>
+                        <div class="product-price">$199.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('OEM Reverse Light / Third Brake Light for Scion FR-S, Toyota 86, and Subaru BRZ', 'Adjustable coilover suspension system for improved handling', '$199.99', '59c.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Sport Suspension Kit', 749.99, 'Image_fx (12).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button onclick="window.location.href = 'lighting.html'" class="view-all-btn">View All Products</button>
+            </div>
+        </div>
+    </section>
+
+      <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Aerodynamics<span class="highlight"></span></h2>
+                <p class="section-subtitle">Discover our premium selection of OEM and aftermarket automotive parts</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('38a.jpg')"></div>
+                    <div class="new-badge">New</div>
+                    <div class="product-info">
+                        <div class="product-title">FR-S / BRZ Verus Aero Package</div>
+                        <div class="product-description">Includes: Verus two-piece front splitter, Aggressive Verus rear diffuser, Verus UCW wing and trunk components. 
+                            This package offers a perfect blend of aerodynamic performance and aggressive styling.</div>
+                        <div class="product-price">$1299.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('FR-S / BRZ Verus Aero Package', 'High-performance LED headlights with adaptive lighting technology', '$1299.99', '38b.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Premium LED Headlight Assembly', 299.99, 'Image_fx (12).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('bst7.jpg');"></div>
+                    <div class="new-badge">Hot</div>
+                    <div class="product-info">
+                        <div class="product-title">FA Style Carbon Fiber Hood</div>
+                        <div class="product-description">Elevate the performance and aesthetics of your vehicle with our FA Style Carbon Fiber Hood.</div>
+                        <div class="product-price">$799.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('FA Style Carbon Fiber Hood', 'Ventilated brake discs for enhanced stopping power and heat dissipation', '$799.99', 'bst8.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Performance Brake Disc Set', 189.99, 'Image_fx (12).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('42a.jpg');"></div>
+                    <div class="new-badge">Sale</div>
+                    <div class="product-info">
+                        <div class="product-title">Greddy limited edition steering wheel</div>
+                        <div class="product-description">Greddy Limited Edition steering wheel package. 
+                            This exclusive set features a premium Greddy Limited Edition Alcantara Momo steering wheel, 
+                            meticulously paired with a Works Bell 540S short boss for precise fitment.</div>
+                        <div class="product-price">$349.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Greddy limited edition steering wheel', 'OEM-quality turbocharger for improved engine performance', '$349.99', '42b.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Turbocharger Assembly', 899.99, 'Image_fx (12).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('bumber1.jpeg');"></div>
+                    <div class="new-badge">New</div>
+                    <div class="product-info">
+                        <div class="product-title">Rocket Bunny v2 Authentic Front Bumper (Pre-Owned)</div>
+                        <div class="product-description">Renowned for its aggressive, track-ready aesthetic, the Rocket Bunny V2 design is a highly sought-after component for enthusiasts looking to complete a genuine widebody conversion. This pre-owned bumper
+                             is being offered at a discounted price due to its current condition, providing a cost-effective pathway to true authenticity.</div>
+                        <div class="product-price">$549.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Rocket Bunny v2 Authentic Front Bumper (Pre-Owned)', 'Adjustable coilover suspension system for improved handling', '$549.99', 'bumber2.jpeg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Sport Suspension Kit', 749.99, 'Image_fx (12).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button onclick="window.location.href = 'exterior.html'" class="view-all-btn">View All Products</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Suspension <span class="highlight">& Handling</span></h2>
+                <p class="section-subtitle">Discover our premium selection of OEM and aftermarket automotive parts</p>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('22a.jpg')"></div>
+                    <div class="new-badge">New</div>
+                    <div class="product-info">
+                        <div class="product-title">Set of HKS Hipermax R Coilovers for the GR86 (ZN8)</div>
+                        <div class="product-description">Installed in March 2025 and driven for less than 1,000 miles. The ride height remains at the factory default settings, 
+                            and the kit includes all original hardware from HKS. Practically like new and ready to install.</div>
+                        <div class="product-price">$799.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Set of HKS Hipermax R Coilovers for the GR86 (ZN8)', 'High-performance LED headlights with adaptive lighting technology', '$799.99', '22c.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Premium LED Headlight Assembly', 299.99, 'Image_fx (12).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('23c.jpg');"></div>
+                    <div class="new-badge">Hot</div>
+                    <div class="product-info">
+                        <div class="product-title">Complete air suspension kit for GR86, BRZ, or FR-S</div>
+                        <div class="product-description">It includes Air Lift 3P management, a trunk-mounted setup with tank 
+                            and single compressor, and Truhart struts. Everything is in good working condition and ready for installation.</div>
+                        <div class="product-price">$1349.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Complete air suspension kit for GR86, BRZ, or FR-S', 'Ventilated brake discs for enhanced stopping power and heat dissipation', '$1349.99', '23b.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Performance Brake Disc Set', 189.99, 'Image_fx (12).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('27a.jpg');"></div>
+                    <div class="new-badge">Sale</div>
+                    <div class="product-info">
+                        <div class="product-title">RacerX upper control arms compatible with FRS|BRZ|86|WRX|STI models</div>
+                        <div class="product-description">Never used and ready to install, these control arms offer
+                             improved suspension geometry and durability for enhanced handling performance. Shipping available upon request.</div>
+                        <div class="product-price">$329.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('RacerX upper control arms compatible with FRS|BRZ|86|WRX|STI models', 'OEM-quality turbocharger for improved engine performance', '$329.99', '27b.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Turbocharger Assembly', 899.99, 'Image_fx (12).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image" style="background-image: url('29a.jpg');"></div>
+                    <div class="new-badge">New</div>
+                    <div class="product-info">
+                        <div class="product-title">Cusco Type OS carbon fiber front strut bar</div>
+                        <div class="product-description">Compatible with 2013–2020 BRZ, FR-S, and 86, as well as 2022+ BRZ and GR86. 
+                            In excellent condition, this strut bar enhances chassis rigidity and braking feel</div>
+                        <div class="product-price">$249.99</div>
+                        <!-- Added action buttons -->
+                        <div class="search-result-actions">
+                            <button class="search-result-btn see-details-btn" onclick="openModal('Cusco Type OS carbon fiber front strut bar', 'Adjustable coilover suspension system for improved handling', '$249.99', '29b.jpg')">See Details</button>
+                            <button class="search-result-btn add-to-cart-btn" onclick="addToCart('Sport Suspension Kit', 749.99, 'Image_fx (12).jpg')">
+                                <span class="cart-icon">🛒</span>
+                                <span class="cart-text">Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <button onclick="window.location.href = 'suspension.html'" class="view-all-btn">View All Products</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Updated product modal HTML to include thumbnail gallery -->
+    <div id="productModal" class="product-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-brand">eLitePartz</div>
+                <button class="modal-close" onclick="closeProductModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-image-section">
+                    <div class="modal-main-image-container">
+                        <img id="modalProductImage" class="modal-product-image" src="Image_fx (8).jpg" alt="Product Image">
+                    </div>
+                    <div id="modalThumbnailGallery" class="modal-thumbnail-gallery">
+                         Thumbnails will be dynamically inserted here 
+                    </div>
+                    <button class="modal-wishlist">♡</button>
+                </div>
+                <div class="modal-details-section">
+                    <div>
+                        <h2 id="modalProductTitle" class="modal-product-title"></h2>
+                        <p id="modalProductModel" class="modal-product-model"></p>
+                        
+                        <div class="modal-product-specs">
+                            <div class="spec-row">
+                                <span class="spec-label">Category</span>
+                                <span id="modalProductCategory" class="spec-value"></span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-label">Condition</span>
+                                <span class="spec-value">New</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-label">Warranty</span>
+                                <span class="spec-value">2 Years</span>
+                            </div>
+                            <div class="spec-row">
+                                <span class="spec-label">Material</span>
+                                <span class="spec-value">Premium Grade</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div id="modalProductPrice" class="modal-price"></div>
+                        <div class="modal-actions">
+                            <button class="modal-btn btn-add-cart" onclick="addToCart(currentModalProduct)">Add to Cart</button>
+                            
+                            <button class="modal-btn" onclick="window.location.href='cart.html'" style="background:var(--accent-green);color:white;">Go to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Added about us section with company information -->
+    <!-- Updated branding in About section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2 class="section-title">About <span class="highlight">eLitePartz</span></h2>
+                    <p class="about-description">
+                        For over 5 years, eLitePartz has been the trusted source for premium automotive parts and accessories. We specialize in providing both genuine OEM components and high-quality aftermarket alternatives for all major vehicle brands.
+                    </p>
+                    <p class="about-description">
+                        Our commitment to excellence extends beyond just selling parts. We provide expert technical support, comprehensive fitment guarantees, and fast shipping to ensure your automotive projects are completed successfully. Whether you're a professional mechanic or a DIY enthusiast, we have the parts and expertise you need.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat featured-stat" aria-hidden="true">
+                            <div class="stat-number">5+</div>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+             </div>
+         </section>
+ 
+     <section id="reviews" class="review-stats-section">
+             <div class="container review-stats-container">
+                 <div class="review-stats">
+                     <div class="review-stat">
+                         <div class="stat-number">45</div>
+                         <div class="stat-label">Total Reviews</div>
+                     </div>
+                     <div class="review-stat">
+                         <div class="stat-number">4.8</div>
+                         <div class="stat-label">Average Rating</div>
+                     </div>
+                     <div class="review-stat">
+                         <div class="stat-number">95%</div>
+                         <div class="stat-label">5-Star Reviews</div>
+                     </div>
+                 </div>
+                 <a href="reviews.html" class="see-reviews-link">See Reviews from our customers</a>
+             </div>
+        </section>
+
+    <!-- Added footer section -->
+    <!-- Updated footer branding to eLitePartz -->
+    <footer id="foot" class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="red">eLite</span>Partz
+                    </div>
+                    <p class="footer-description">Your trusted partner for premium automotive parts and accessories. Quality guaranteed, service excellence delivered.</p>
+                   
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">All Categories</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="engine.html">Engine & Drive Train</a></li>
+                        <li><a href="suspension.html">Suspension & Handling</a></li>
+                        <li><a href="brake-wheel.html">Brakes & Wheel</a></li>
+                        <li><a href="interior.html">Interior & Aerodynamics</a></li>
+                        <li><a href="lighting.html">Lighting & Electronics</a></li>
+                    </ul>
+                </div>
+                
+              
+                
+                <div class="footer-section">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <div class="contact-info">
+                        <p>📞 +1 305-765-1567</p>
+                        <p>✉️ orders@elitepartshelf.com</p>
+                        <p>🕒 Mon-Fri: 8AM-8PM EST<br>Sat-Sun: 9AM-6PM EST</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 eLitePartz. All rights reserved.</p>
+                    
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed and improved JavaScript functionality -->
+    <script>
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.icon-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            window.location.href = 'cart.html';
+        });
+    });
+});
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slider-image');
+        const totalSlides = slides.length;
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            // update hero overlay content for accessibility and context
+            const overlay = document.querySelector('.hero-overlay');
+            if (overlay) {
+                const img = slides[index];
+                const subtitle = img.getAttribute('data-subtitle') || img.alt || '';
+                const titleEl = overlay.querySelector('.hero-title');
+                const subEl = overlay.querySelector('.hero-subtitle');
+                if (titleEl) titleEl.textContent = 'Welcome to eLitePartz';
+                if (subEl) subEl.textContent = subtitle;
+                // keep overlay visible (no brief hide) and ensure .show is present
+                overlay.classList.add('show');
+            }
+        }
+
+        function changeSlide(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Auto-slide every 5 seconds
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+
+        function toggleCategoryDropdown() {
+            const dropdown = document.getElementById('categoryDropdown');
+            // Close all other dropdowns first
+            document.querySelectorAll('.dropdown-content').forEach(d => {
+                if (d.id !== 'categoryDropdown') {
+                    d.classList.remove('show');
+                }
+            });
+            dropdown.classList.toggle('show');
+        }
+
+        function toggleDropdown(event, dropdownId) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            const dropdown = document.getElementById(dropdownId);
+            
+            // Close all other dropdowns
+            document.querySelectorAll('.dropdown-content').forEach(d => {
+                if (d.id !== dropdownId) {
+                    d.classList.remove('show');
+                }
+            });
+            
+            dropdown.classList.toggle('show');
+        }
+
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('show');
+        }
+
+        function setActiveCategory(element) {
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.category-dropdown') && 
+                !event.target.closest('.nav-item')) {
+                document.querySelectorAll('.dropdown-content').forEach(dropdown => {
+                    dropdown.classList.remove('show');
+                });
+            }
+        });
+
+        // Search functionality
+        const searchBar = document.querySelector('.search-bar');
+        const searchBtn = document.getElementById('searchButton'); // Use the ID to get the button
+        const searchIcon = document.getElementById('searchIcon'); // Use the ID to get the icon
+
+        if (searchBtn) {
+            searchBtn.addEventListener('click', () => performSearch());
+        }
+
+        if (searchBar) {
+            searchBar.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        }
+
+        // removed the old performSearch function as it's replaced by the new one below
+
+        // wishlist removed — no wishlist handlers
+ 
+        // Allow dropdown links to navigate and close mobile menu
+        document.querySelectorAll('.dropdown-content a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // Allow navigation to proceed
+                const href = this.getAttribute('href');
+                
+                // Close mobile menu if open
+                const navMenu = document.getElementById('navMenu');
+                if (navMenu && navMenu.classList.contains('show')) {
+                    navMenu.classList.remove('show');
+                }
+                
+                // Close all dropdowns
+                document.querySelectorAll('.dropdown-content').forEach(dropdown => {
+                    dropdown.classList.remove('show');
+                });
+                
+                // Navigate to the page
+                if (href && href !== '#') {
+                    window.location.href = href;
+                }
+            });
+        });
+
+        function openProductModal(productData) {
+            const modal = document.getElementById('productModal');
+            const modalImage = document.getElementById('modalProductImage');
+            const modalTitle = document.getElementById('modalProductTitle');
+            const modalModel = document.getElementById('modalProductModel');
+            const modalCategory = document.getElementById('modalProductCategory');
+            const modalPrice = document.getElementById('modalProductPrice');
+            const thumbnailGallery = document.getElementById('modalThumbnailGallery');
+
+            // store for modal Add-to-Cart
+            currentModalProduct = productData;
+            
+             // Handle images array - use first image as default or fallback
+             const images = productData.images || [productData.image] || ['Image_fx (8).jpg'];
+             const mainImage = images[0];
+ 
+             // Set main image
+             modalImage.src = mainImage;
+             modalImage.alt = productData.title;
+             
+            // Populate other modal data
+            modalTitle.textContent = productData.title;
+            modalModel.textContent = `Model: ${productData.model || 'Premium Series'}`;
+            modalCategory.textContent = productData.category;
+            modalPrice.textContent = productData.price;
+
+            // Clear and populate thumbnail gallery
+            thumbnailGallery.innerHTML = '';
+            
+            if (images.length > 1) {
+                images.forEach((imgSrc, index) => {
+                    const thumbnail = document.createElement('img');
+                    thumbnail.src = imgSrc;
+                    thumbnail.alt = `${productData.title} - Image ${index + 1}`;
+                    thumbnail.className = 'modal-thumbnail' + (index === 0 ? ' active' : '');
+                    
+                    // Add click handler to switch main image
+                    thumbnail.addEventListener('click', function() {
+                        modalImage.src = imgSrc;
+                        // Update active state
+                        thumbnailGallery.querySelectorAll('.modal-thumbnail').forEach(t => t.classList.remove('active'));
+                        this.classList.add('active');
+                    });
+                    
+                    thumbnailGallery.appendChild(thumbnail);
+                });
+            } else if (images.length === 1) {
+                // Show single thumbnail if only one image
+                const thumbnail = document.createElement('img');
+                thumbnail.src = images[0];
+                thumbnail.alt = productData.title;
+                thumbnail.className = 'modal-thumbnail active';
+                thumbnailGallery.appendChild(thumbnail);
+            }
+
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('productModal');
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Restore scrolling
+        }
+
+        // --- Firebase Setup ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyByl4Dx-l-eRlIeFWIcjKZnPzI5Xy3VEmE",
+            authDomain: "car-parts-982c2.firebaseapp.com",
+            projectId: "car-parts-982c2",
+            storageBucket: "car-parts-982c2.appspot.com",
+            messagingSenderId: "197147024479",
+            appId: "1:197147024479:web:474ada8a3d7f8aa3c08fea",
+            measurementId: "G-FWE4BB06WH"
+        };
+        if (!window.firebase) {
+            var script = document.createElement('script');
+            script.src = "https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js";
+            script.onload = function() {
+                var script2 = document.createElement('script');
+                script2.src = "https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js";
+                script2.onload = function() {
+                    firebase.initializeApp(firebaseConfig);
+                };
+                document.head.appendChild(script2);
+            };
+            document.head.appendChild(script);
+        } else {
+            firebase.initializeApp(firebaseConfig);
+        }
+
+        // Centralized addToCart: accepts (name, price, image) OR a product object
+        // current modal product (used by modal Add-to-Cart)
+        let currentModalProduct = null;
+
+        // Generate or retrieve unique user ID
+        function getUserId() {
+            let userId = localStorage.getItem('userId');
+            if (!userId) {
+                // Generate a unique user ID using timestamp + random string
+                userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('userId', userId);
+                console.log('Generated new user ID:', userId);
+            }
+            return userId;
+        }
+
+        function addToCart(arg1, arg2, arg3) {
+             const dbLocal = firebase.firestore();
+             const userId = getUserId();
+
+             // small normalizer for image values
+             function normalizeImageLocal(src) {
+                 if (!src) return 'Image_fx (8).jpg';
+                 try {
+                     if (typeof src === 'object') {
+                         if (src.url) return src.url;
+                         if (src.base64) return String(src.base64).startsWith('data:') ? String(src.base64) : ('data:image/jpeg;base64,' + String(src.base64));
+                         return src.image || src.url || 'Image_fx (8).jpg';
+                     }
+                     const s = String(src).trim();
+                     if (s.startsWith('data:')) return s;
+                     if (/^\/\/|^https?:\/\//i.test(s)) return s;
+                     if (s.indexOf('base64,') !== -1) return s;
+                     if (/^(\/9j|4AAQ|iVBOR|R0lG)/.test(s)) return 'data:image/jpeg;base64,' + s.replace(/^\//,'');
+                     const cleaned = s.replace(/\s+/g,'');
+                     if (/^[A-Za-z0-9+/=]+$/.test(cleaned) && cleaned.length > 80) return 'data:image/jpeg;base64,' + cleaned;
+                     return s;
+                 } catch (e) { return 'Image_fx (8).jpg'; }
+             }
+ 
+             // allow calling addToCart(productObj) or addToCart(name, price, image)
+             let payload = {
+                 userId: userId,
+                 name: '',
+                 price: 0,
+                 image: 'Image_fx (8).jpg',
+                 qty: 1,
+                 addedAt: new Date().toISOString()
+             };
+ 
+             if (typeof arg1 === 'object' && arg1 !== null) {
+                 const p = arg1;
+                 payload.name = p.name || p.title || '';
+                 // normalize price if it's a string like "$299.99"
+                 let rawPrice = p.price;
+                 if (typeof rawPrice === 'string') {
+                     rawPrice = rawPrice.replace(/[^0-9.\-]/g, ''); // remove $ and commas
+                 }
+                 payload.price = parseFloat(rawPrice) || 0;
+                 payload.image = normalizeImageLocal((p.images && p.images[0]) || p.image || p.imageUrl || '');
+                 payload.productId = p.id || p.productId || null;
+                 payload.qty = Number(arg2) || p.qty || 1;
+             } else {
+                 payload.name = String(arg1 || '');
+                 payload.price = Number(arg2) || 0;
+                 payload.image = normalizeImageLocal(arg3 || '');
+                 payload.qty = 1;
+             }
+ 
+             return dbLocal.collection('cart').add(payload)
+                 .then(ref => {
+                     // update badge UI
+                     const badge = document.querySelector('.icon-badge');
+                     if (badge) {
+                         const n = parseInt(badge.textContent) || 0;
+                         badge.textContent = n + 1;
+                     }
+                    // small visual feedback for callers that pass button elements:
+                    // show alert on index page so search-item adds notify user
+                    try {
+                        const path = (location.pathname || '').toLowerCase();
+                        if (path.endsWith('index.html') || path === '/' || path === '') {
+                            alert('Item added to cart');
+                        }
+                    } catch(e){}
+                    return { ok: true, id: ref.id, payload };
+                 })
+                 .catch(err => {
+                     console.error('addToCart error', err);
+                     return Promise.reject(err);
+                 });
+         }
+ 
+        // helper to show temporary success on a button
+        function showAddedFeedback(btn) {
+            if (!btn) return;
+            const previousHTML = btn.innerHTML;
+            const previousBg = btn.style.background || '';
+            btn.innerHTML = '<span>✓ Added</span>';
+            btn.style.background = '#059669';
+            setTimeout(() => {
+                btn.innerHTML = previousHTML;
+                btn.style.background = previousBg;
+            }, 1800);
+        }
+ 
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target === modal) {
+                closeProductModal();
+            }
+        }
+
+        // Add click event listeners to all product cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const productCards = document.querySelectorAll('.product-card');
+            
+            productCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Prevent opening modal if the click was on an action button
+                    if (e.target.classList.contains('search-result-btn') || 
+                        e.target.closest('.search-result-btn')) {
+                        return;
+                    }
+
+                    const productImageDiv = this.querySelector('.product-image');
+                    const productTitle = this.querySelector('.product-title').textContent;
+                    const productDescription = this.querySelector('.product-description').textContent;
+                    const productPrice = this.querySelector('.product-price').textContent;
+                    
+                    // Extract background image URL
+                    const imageStyle = productImageDiv.style.backgroundImage;
+                    const imageUrl = imageStyle.slice(5, -2); // Extracts URL from 'url("...")'
+                    
+                    // Determine category based on section
+                    let category = 'Automotive Parts';
+                    const section = this.closest('section');
+                    if (section) {
+                        const sectionTitleElement = section.querySelector('.section-title');
+                        if (sectionTitleElement) {
+                            category = sectionTitleElement.textContent.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').trim();
+                        }
+                    }
+
+                    const productData = {
+                        image: imageUrl,
+                        title: productTitle,
+                        description: productDescription,
+                        price: productPrice,
+                        category: category,
+                        model: 'Premium Series' // Default model
+                    };
+
+                    openProductModal(productData);
+                });
+            });
+        });
+
+        // Helper function to call openModal with product data
+        function openModal(title, description, price, imageUrl, category = 'Automotive Parts', model = 'Premium Series') {
+            const productData = {
+                image: imageUrl,
+                title: title,
+                description: description,
+                price: price,
+                category: category,
+                model: model
+            };
+            openProductModal(productData);
+        }
+
+    // Smooth scroll for About Us and Contact Us nav links, and close mobile menu if open
+    document.addEventListener('DOMContentLoaded', function() {
+        // Helper to close mobile menu
+        function closeMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            if (navMenu && navMenu.classList.contains('show')) {
+                navMenu.classList.remove('show');
+            }
+        }
+
+        // Smooth scroll for About Us and Contact Us
+        document.querySelectorAll('.nav-link[href^="#"]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href').replace('#', '');
+                const target = document.getElementById(targetId);
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    closeMobileMenu();
+                }
+            });
+        });
+
+        // Close mobile menu after clicking non-dropdown nav links.
+        // If a nav-link has a dropdown (e.g. "Parts"), do NOT close the mobile menu so users can pick an option.
+        document.querySelectorAll('.nav-link').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                const parent = this.closest('.nav-item');
+                const dropdown = parent ? parent.querySelector('.dropdown-content') : null;
+                if (dropdown) {
+                    // This link toggles a submenu — keep menu open to allow selection.
+                    return;
+                }
+                // regular nav link: close mobile menu
+                closeMobileMenu();
+            });
+        });
+    });
+
+    // Improved dropdown handling for links that declare a data-dropdown
+    document.addEventListener('DOMContentLoaded', function () {
+        function closeAllDropdowns(except) {
+            document.querySelectorAll('.dropdown-content').forEach(function (d) {
+                if (d !== except) d.classList.remove('show');
+            });
+            // update aria-expanded on triggers
+            document.querySelectorAll('.nav-link[data-dropdown]').forEach(function (t) {
+                var id = t.getAttribute('data-dropdown');
+                var dd = document.getElementById(id);
+                if (!dd) return;
+                t.setAttribute('aria-expanded', dd.classList.contains('show') ? 'true' : 'false');
+            });
+        }
+
+        // Attach to every trigger that has data-dropdown
+        document.querySelectorAll('.nav-link[data-dropdown]').forEach(function (trigger) {
+            var dropdownId = trigger.getAttribute('data-dropdown');
+            var dropdown = document.getElementById(dropdownId);
+            if (!dropdown) return;
+
+            trigger.addEventListener('click', function (ev) {
+                ev.preventDefault();
+                ev.stopPropagation();
+
+                var isOpen = dropdown.classList.contains('show');
+                closeAllDropdowns(isOpen ? null : dropdown);
+                dropdown.classList.toggle('show', !isOpen);
+                trigger.setAttribute('aria-expanded', !isOpen ? 'true' : 'false');
+            });
+        });
+
+        // Close dropdowns when clicking outside any nav-item
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.nav-item')) {
+                closeAllDropdowns(null);
+            }
+        });
+
+        // Close dropdowns on Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeAllDropdowns(null);
+        });
+    });
+        // Get or create search results container
+        function getSearchResultsContainer() {
+            let sec = document.getElementById('searchResultsSection');
+            if (!sec) {
+                sec = document.createElement('section');
+                sec.id = 'searchResultsSection';
+                sec.className = 'products-section';
+                sec.style.marginTop = '2rem';
+                const main = document.querySelector('main') || document.body;
+                main.insertAdjacentElement('afterend', sec);
+            }
+            return sec;
+        }
+
+        function renderSearchResults(items, query) {
+            const sec = getSearchResultsContainer();
+            sec.innerHTML = '';
+            const container = document.createElement('div');
+            container.className = 'container';
+
+            const header = document.createElement('div');
+            header.className = 'section-header';
+            header.innerHTML = `<h2>Search results for "<span class="highlight"></span>"</h2>`;
+            header.querySelector('.highlight').textContent = query;
+            container.appendChild(header);
+
+            const grid = document.createElement('div');
+            grid.className = 'products-grid';
+
+            if (!items.length) {
+                const empty = document.createElement('div');
+                empty.className = 'empty';
+                empty.innerHTML = '<strong>No results found.</strong><div style="margin-top:.5rem;color:var(--text-light)">Try different keywords.</div>';
+                grid.appendChild(empty);
+            } else {
+                items.forEach(item => {
+                    let imgUrl = 'Image_fx (8).jpg'; // default fallback
+                    
+                    // Helper function to format image URL
+                    const formatImageUrl = (url) => {
+                        if (!url) return 'Image_fx (8).jpg';
+                        // If it's already a data URI, return as is
+                        if (url.startsWith('data:')) return url;
+                        // If it's a base64 string (starts with /9j for JPEG or iVBOR for PNG), add data URI prefix
+                        if (url.startsWith('/9j') || url.startsWith('iVBOR')) {
+                            return 'data:image/jpeg;base64,' + url;
+                        }
+                        // If it's a regular URL (http/https), return as is
+                        if (url.startsWith('http://') || url.startsWith('https://')) return url;
+                        // Otherwise return as is (local file path)
+                        return url;
+                    };
+                    
+                    if (item.images && Array.isArray(item.images) && item.images.length > 0) {
+                        imgUrl = formatImageUrl(item.images[0]);
+                    } else if (item.image) {
+                        imgUrl = formatImageUrl(item.image);
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+                    card.innerHTML = `
+                        <div class="product-image">
+                            <img src="${imgUrl}" alt="${item.name || 'Product'}" 
+                                 onerror="this.src='Image_fx (8).jpg'" 
+                                 style="width: 100%; height: 100%; object-fit: cover;">
+                        </div>
+                        <div class="new-badge">${item.badge || ''}</div>
+                        <div class="product-info">
+                            <div class="product-title">${item.name || ''}</div>
+                            <div class="product-description">${item.description || ''}</div>
+                            <div class="product-price">${item.price ? '$' + Number(item.price).toFixed(2) : ''}</div>
+                            <div class="search-result-actions">
+                                <button class="btn-search-cart" data-id="${item.id}" title="Add to Cart">
+                                    <span class="btn-cart-icon">🛒</span>
+                                    <span class="btn-cart-text">Add to Cart</span>
+                                </button>
+                                <button class="btn-search-details" data-id="${item.id}" title="See Details">
+                                    <span>Details</span>
+                                </button>
+                                <button class="btn-search-order" data-id="${item.id}">Place Order</button>
+                            </div>
+                        </div>`;
+
+                    grid.appendChild(card);
+                });
+            }
+
+            container.appendChild(grid);
+            sec.appendChild(container);
+
+            // Attach click handlers for See Details button
+            sec.querySelectorAll('.btn-search-details').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const id = this.getAttribute('data-id');
+                    const product = items.find(i => i.id === id);
+                    if (product) {
+                        const formatImageUrl = (url) => {
+                            if (!url) return 'Image_fx (8).jpg';
+                            if (url.startsWith('data:')) return url;
+                            if (url.startsWith('/9j') || url.startsWith('iVBOR')) {
+                                return 'data:image/jpeg;base64,' + url;
+                            }
+                            if (url.startsWith('http://') || url.startsWith('https://')) return url;
+                            return url;
+                        };
+                        
+                        let images = [];
+                        if (product.images && Array.isArray(product.images)) {
+                            images = product.images.map(img => formatImageUrl(img));
+                        } else if (product.image) {
+                            images = [formatImageUrl(product.image)];
+                        } else {
+                            images = ['Image_fx (8).jpg'];
+                        }
+
+                        const productData = {
+                            images: images,
+                            title: product.name || '',
+                            description: product.description || '',
+                            price: product.price ? '$' + Number(product.price).toFixed(2) : '',
+                            category: product.category || 'Automotive Parts',
+                            model: product.model || 'Premium Series'
+                        };
+                        openProductModal(productData);
+                    }
+                });
+            });
+
+            // Attach click handlers for Place Order button
+            sec.querySelectorAll('.btn-search-order').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const id = this.getAttribute('data-id');
+                    const product = items.find(i => i.id === id);
+                    if (product) {
+                        localStorage.setItem('selectedProduct', JSON.stringify(product));
+                        window.location.href = 'checkout.html';
+                    }
+                });
+            });
+
+            // Attach click handlers for Add to Cart buttons in search results — call centralized addToCart
+            sec.querySelectorAll('.btn-search-cart').forEach(btn => {
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const id = this.getAttribute('data-id');
+                    const product = items.find(i => i.id === id);
+                    if (!product) return;
+
+                    // Build a normalized payload so cart page can reliably render name, numeric price and image
+                    const normalized = {};
+                    normalized.name = product.name || product.title || 'Unknown product';
+
+                    // Normalize price to a Number (strip currency symbols)
+                    let rawPrice = product.price;
+                    if (typeof rawPrice === 'string') {
+                        rawPrice = rawPrice.replace(/[^0-9.\-]/g, '');
+                    }
+                    normalized.price = parseFloat(rawPrice) || 0;
+
+                    // Pick a single image URL/candidate. Try images[0], image, imageUrl, or fall back to placeholder
+                    function pickImage(p) {
+                        if (!p) return 'Image_fx (8).jpg';
+                        if (p.images && Array.isArray(p.images) && p.images.length) return p.images[0];
+                        if (p.image) return p.image;
+                        if (p.imageUrl) return p.imageUrl;
+                        return 'Image_fx (8).jpg';
+                    }
+                    // Prefer the actual rendered image src from the product card DOM (this will be
+                    // a resolved src like a data: URI or absolute URL). Fallback to product fields.
+                    let domImageSrc = null;
+                    try {
+                        const cardEl = this.closest && this.closest('.product-card');
+                        const imgEl = cardEl ? cardEl.querySelector('.product-image img') : null;
+                        if (imgEl && imgEl.src) domImageSrc = imgEl.src;
+                    } catch (e) { domImageSrc = null; }
+
+                    normalized.image = domImageSrc || pickImage(product) || 'Image_fx (8).jpg';
+
+                    // pass normalized product object to centralized addToCart
+                    addToCart({
+                        id: product.id || null,
+                        name: normalized.name,
+                        price: normalized.price,
+                        image: normalized.image
+                    }).then(() => {
+                        // update UI badge if present
+                        try {
+                            const badge = document.querySelector('.icon-badge');
+                            if (badge) {
+                                const n = parseInt(badge.textContent) || 0;
+                                badge.textContent = n + 1;
+                            }
+                        } catch (e) {}
+
+                        showAddedFeedback(this);
+                    }).catch(err => {
+                        console.error('Add to cart error', err);
+                        alert('Error adding to cart. Please try again.');
+                    });
+                });
+            });
+        }
+
+        // Perform search with Firebase integration
+        async function performSearch(optionalTerm) {
+            const queryTerm = (typeof optionalTerm === 'string' && optionalTerm.length) ? optionalTerm : (searchBar ? searchBar.value.trim() : '');
+            if (!queryTerm) {
+                const sec = document.getElementById('searchResultsSection');
+                if (sec) sec.remove();
+                return;
+            }
+
+            const searchButton = document.getElementById('searchButton');
+            const searchIcon = document.getElementById('searchIcon');
+            
+            if (searchButton && searchIcon) {
+                searchIcon.style.display = 'none';
+                const spinner = document.createElement('div');
+                spinner.className = 'search-spinner';
+                spinner.id = 'searchSpinner';
+                searchButton.appendChild(spinner);
+            }
+
+            const startTime = Date.now();
+            // </CHANGE>
+
+            try {
+                const dbLocal = firebase.firestore();
+                const snapshot = await dbLocal.collection('parts').get();
+                const allProducts = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    allProducts.push({ id: doc.id, ...data });
+                });
+
+                const lowerQuery = queryTerm.toLowerCase();
+                const filtered = allProducts.filter(p => {
+                    const name = (p.name || '').toLowerCase();
+                    const desc = (p.description || '').toLowerCase();
+                    const cat = (p.category || '').toLowerCase();
+                    const model = (p.model || '').toLowerCase();
+                    return name.includes(lowerQuery) || desc.includes(lowerQuery) || 
+                           cat.includes(lowerQuery) || model.includes(lowerQuery);
+                });
+
+                const elapsedTime = Date.now() - startTime;
+                const remainingTime = Math.max(0, 1500 - elapsedTime);
+                
+                setTimeout(() => {
+                    const spinner = document.getElementById('searchSpinner');
+                    if (spinner) spinner.remove();
+                    if (searchIcon) searchIcon.style.display = 'block';
+                    
+                    renderSearchResults(filtered, queryTerm);
+                }, remainingTime);
+                // </CHANGE>
+            } catch (err) {
+                const spinner = document.getElementById('searchSpinner');
+                if (spinner) spinner.remove();
+                if (searchIcon) searchIcon.style.display = 'block';
+                // </CHANGE>
+                
+                console.error('Search error:', err);
+                alert('Search error. Please try again.');
+            }
+        }
+    </script>
+</body>
+</html>

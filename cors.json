@@ -1,0 +1,8 @@
+[
+  {
+    "origin": ["https://car-parts-982c2.web.app"],
+    "method": ["GET", "POST", "PUT", "DELETE"],
+    "maxAgeSeconds": 3600,
+    "responseHeader": ["Content-Type", "Authorization", "x-goog-meta-custom"]
+  }
+]

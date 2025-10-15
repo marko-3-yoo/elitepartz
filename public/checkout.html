@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Checkout - OEM&AM Parts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Reused design tokens and styles from cart.html for consistent branding */
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --primary-red:#dc2626;
+            --primary-red-dark:#b91c1c;
+            --accent-green:#10b981;
+            --dark-bg:#1f2937;
+            --light-gray:#f9fafb;
+            --medium-gray:#6b7280;
+            --border-color:#e5e7eb;
+            --text-dark:#111827;
+            --text-light:#6b7280;
+            --shadow-sm:0 1px 3px 0 rgba(0,0,0,0.1);
+            --shadow-md:0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg:0 10px 15px -3px rgba(0,0,0,0.1);
+            --shadow-xl:0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        body{
+            font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+            background:#ffffff;
+            color:var(--text-dark);
+            line-height:1.6;
+        }
+        .container{max-width:1200px;margin:0 auto;padding:0 1rem}
+        
+        /* Header */
+        .header{
+            background:linear-gradient(135deg,#1f2937 0%,#111827 100%);
+            box-shadow:var(--shadow-lg);
+            color:white;
+            position:sticky;top:0;z-index:1000;
+        }
+        .header-top{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+        .logo{font-weight:800;font-size:1.5rem;display:flex;align-items:center;}
+        .logo::before{content:"🔧";font-size:1.5rem}
+        .logo .red{color:var(--primary-red)}
+        .header-icons{display:flex;gap:.75rem}
+        .icon-btn{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);padding:.5rem .75rem;border-radius:6px;color:white;cursor:pointer}
+        
+        /* Page Title */
+        .page-header{padding:2rem 0 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+        .page-title{font-size:1.75rem;font-weight:700}
+        .muted{color:var(--text-light);font-size:.95rem}
+        
+        /* Checkout layout */
+        .checkout-wrap{display:grid;grid-template-columns:1fr 380px;gap:2rem;margin-bottom:3rem}
+        @media (max-width: 900px){.checkout-wrap{grid-template-columns:1fr;}}
+        
+        .checkout-card{
+            background:white;
+            border:1px solid var(--border-color);
+            box-shadow:var(--shadow-md);
+            padding:1.75rem;
+            border-radius:8px;
+        }
+        
+        /* Form styles */
+        .form-group{margin-bottom:1.5rem}
+        .form-label{
+            display:block;
+            font-weight:600;
+            font-size:1rem;
+            margin-bottom:.5rem;
+            color:var(--text-dark);
+        }
+        .form-label .required{color:var(--primary-red);margin-left:2px}
+        .form-input{
+            width:100%;
+            padding:.75rem;
+            border:1px solid var(--border-color);
+            border-radius:6px;
+            font-size:1rem;
+            font-family:inherit;
+            transition:all .2s;
+        }
+        .form-input:focus{
+            outline:none;
+            border-color:var(--primary-red);
+            box-shadow:0 0 0 3px rgba(220,38,38,0.1);
+        }
+        .form-input::placeholder{color:#9ca3af}
+        textarea.form-input{
+            min-height:100px;
+            resize:vertical;
+        }
+        select.form-input{
+            cursor:pointer;
+            appearance:none;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236b7280' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat:no-repeat;
+            background-position:right .75rem center;
+            padding-right:2.5rem;
+        }
+        
+        /* Payment methods */
+        .payment-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.75rem;margin-top:.75rem}
+        .payment-option{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:.875rem;
+            border:2px solid var(--border-color);
+            border-radius:8px;
+            cursor:pointer;
+            transition:all .2s;
+            background:white;
+            font-weight:600;
+            font-size:.95rem;
+        }
+        .payment-option:hover{
+            border-color:var(--primary-red);
+            background:rgba(220,38,38,0.02);
+        }
+        .payment-option.selected{
+            border-color:var(--primary-red);
+            background:rgba(220,38,38,0.05);
+            color:var(--primary-red);
+        }
+        .payment-option input[type="radio"]{
+            margin-right:.5rem;
+        }
+        
+        /* Order summary */
+        .summary-card{
+            background:white;
+            border:1px solid var(--border-color);
+            box-shadow:var(--shadow-md);
+            padding:1.5rem;
+            border-radius:8px;
+            position:sticky;
+            top:5.5rem;
+            height:fit-content;
+        }
+        .summary-title{font-weight:700;font-size:1.125rem;margin-bottom:1.25rem}
+        .summary-row{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            margin-bottom:.875rem;
+            font-weight:500;
+        }
+        .summary-row.small{font-weight:500;color:var(--text-light);font-size:.95rem}
+        .summary-divider{height:1px;background:var(--border-color);margin:1rem 0}
+        .total-row{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            font-weight:700;
+            font-size:1.25rem;
+        }
+        .total-amount{color:var(--primary-red);font-size:1.5rem}
+        
+        /* Place order button */
+        .place-order-btn{
+            display:block;
+            width:100%;
+            background:linear-gradient(135deg,#f87171 0%,#ef4444 100%);
+            color:white;
+            padding:1rem;
+            border:none;
+            border-radius:8px;
+            font-weight:700;
+            font-size:1.05rem;
+            cursor:pointer;
+            margin-top:1.5rem;
+            box-shadow:var(--shadow-md);
+            transition:all .3s;
+        }
+        .place-order-btn:hover{
+            transform:translateY(-2px);
+            box-shadow:var(--shadow-lg);
+        }
+        .place-order-btn:active{
+            transform:translateY(0);
+        }
+        
+        /* Security badge */
+        .security-badge{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:.5rem;
+            margin-top:1rem;
+            padding:.75rem;
+            background:var(--light-gray);
+            border-radius:6px;
+            font-size:.9rem;
+            color:var(--text-light);
+        }
+        
+        /* Order items preview */
+        .order-items{margin-top:1.25rem}
+        .order-item{
+            display:flex;
+            gap:.75rem;
+            padding:.75rem 0;
+            border-bottom:1px solid #f3f4f6;
+        }
+        .order-item:last-child{border-bottom:none}
+        .item-thumb{
+            width:60px;
+            height:60px;
+            background:#f3f4f6;
+            border-radius:6px;
+            flex-shrink:0;
+            background-size:cover;
+            background-position:center;
+        }
+        .item-info{flex:1}
+        .item-name{font-weight:600;font-size:.95rem;margin-bottom:.25rem}
+        .item-qty{color:var(--text-light);font-size:.875rem}
+        .item-price{font-weight:700;color:var(--text-dark)}
+        
+        /* Footer */
+        .footer{background:linear-gradient(135deg,#1f2937 0%,#111827 100%);color:white;padding:4rem 0 0;margin-top:3rem}
+        .footer-content{display:grid;grid-template-columns:2fr repeat(4,1fr);gap:3rem;margin-bottom:3rem}
+        .footer-logo{font-size:1.75rem;font-weight:800;margin-bottom:1rem}
+        .footer-logo .red{color:var(--primary-red)}
+        .footer-description{color:#d1d5db;line-height:1.6;margin-bottom:1.5rem}
+        .social-links{display:flex;gap:.75rem}
+        .social-link{display:flex;align-items:center;justify-content:center;width:2.5rem;height:2.5rem;background:rgba(255,255,255,0.1);text-decoration:none;transition:all .3s}
+        .social-link:hover{background:var(--primary-red);transform:translateY(-2px)}
+        .footer-title{font-size:1.125rem;font-weight:600;margin-bottom:1.25rem;color:white}
+        .footer-links{list-style:none}
+        .footer-links li{margin-bottom:.75rem}
+        .footer-links a{color:#d1d5db;text-decoration:none;transition:color .3s}
+        .footer-links a:hover{color:var(--primary-red)}
+        .contact-info p{color:#d1d5db;margin-bottom:.75rem;line-height:1.5}
+        .footer-bottom{border-top:1px solid #374151;padding:1.5rem 0}
+        .footer-bottom-content{display:flex;justify-content:space-between;align-items:center;color:#9ca3af}
+        .footer-bottom-links{display:flex;gap:1.5rem}
+        .footer-bottom-links a{color:#9ca3af;text-decoration:none}
+        .footer-bottom-links a:hover{color:var(--primary-red)}
+        @media (max-width:1024px){.footer-content{grid-template-columns:1fr 1fr;}}
+        @media (max-width:640px){
+            .footer-content{grid-template-columns:1fr;text-align:center}
+            .footer-bottom-content{flex-direction:column;gap:1rem;text-align:center}
+            .footer-bottom-links{justify-content:center}
+            .page-header{flex-direction:column;align-items:flex-start}
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-top">
+            <div class="logo"><span class="red">eLite</span>Partz</div>
+            <div class="header-icons">
+                <button class="icon-btn" onclick="window.location.href='cart.html'" title="Shopping Cart">🛒</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top:1.25rem;padding-bottom:2rem">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">Checkout</h1>
+                <div class="muted">Complete your order by providing your details below</div>
+            </div>
+            <div style="display:flex;gap:1rem;align-items:center">
+                <a href="cart.html" style="text-decoration:none;color:var(--primary-red);font-weight:700">← Back to cart</a>
+            </div>
+        </div>
+
+        <form id="checkoutForm" onsubmit="handleCheckout(event)">
+            <div class="checkout-wrap">
+                <!-- Left: Checkout form -->
+                <div class="checkout-card">
+                    <h2 style="margin-bottom:1.5rem;font-size:1.25rem">Shipping Information</h2>
+
+                    <div class="form-group">
+                        <label class="form-label" for="fullName">
+                            Full Name<span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            class="form-input" 
+                            placeholder="Enter your full name"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">
+                            Email<span class="required">*</span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="your.email@example.com"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone">
+                            Phone Number<span class="required">*</span>
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            name="phone" 
+                            class="form-input" 
+                            placeholder="(555) 123-4567"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="address">
+                            Delivery Address<span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="address" 
+                            name="address" 
+                            class="form-input" 
+                            placeholder="Street address, city, state, ZIP code"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="instructions">
+                            Special Delivery Instructions
+                        </label>
+                        <textarea 
+                            id="instructions" 
+                            name="instructions" 
+                            class="form-input" 
+                            placeholder="Any special instructions for delivery (optional)"
+                        ></textarea>
+                    </div>
+
+                    <div style="height:1px;background:var(--border-color);margin:2rem 0"></div>
+
+                    <h2 style="margin-bottom:1.5rem;font-size:1.25rem">Payment Method</h2>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            Preferred Payment Method<span class="required">*</span>
+                        </label>
+                        <select 
+                            id="paymentMethod" 
+                            name="paymentMethod" 
+                            class="form-input"
+                            required
+                        >
+                            <option value="">Select a payment method</option>
+                            <option value="zelle">Zelle</option>
+                            <option value="cashapp">Cash App</option>
+                            <option value="applepay">Apple Pay</option>
+                            <option value="chime">Chime</option>
+                            <option value="banktransfer">Bank Transfer</option>
+                        </select>
+                    </div>
+
+                    <div style="background:var(--light-gray);padding:1rem;border-radius:8px;margin-top:1.5rem">
+                        <div style="display:flex;gap:.5rem;align-items:flex-start">
+                            <span style="font-size:1.25rem">ℹ️</span>
+                            <div style="font-size:.9rem;color:var(--text-light)">
+                                <strong style="color:var(--text-dark)">Payment Instructions:</strong> After placing your order, you will receive payment details via email. Please complete the payment as soon as you receive this email to confirm your order.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Order summary -->
+                <aside class="summary-card">
+                    <div class="summary-title">Order Summary</div>
+
+                    <div class="order-items" id="orderItems">
+                        <!-- Order items will be loaded here -->
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-row small">
+                        <div>Subtotal</div>
+                        <div id="subtotal">$0.00</div>
+                    </div>
+
+                    <div class="summary-row small">
+                        <div>Shipping</div>
+                        <div id="shipping">Free</div>
+                    </div>
+
+                    <div class="summary-row small">
+                        <div>Tax (estimated)</div>
+                        <div id="tax">$0.00</div>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="total-row">
+                        <div>Total</div>
+                        <div class="total-amount" id="total">$0.00</div>
+                    </div>
+
+                    <button type="submit" id="placeOrderBtn" class="place-order-btn">
+                        <span id="placeOrderLabel">Place Order</span>
+                        <span id="placeOrderSpinner" style="display:none;margin-left:.5rem">⏳</span>
+                    </button>
+
+                    <div class="security-badge">
+                        🔒 Secure checkout · SSL encrypted
+                    </div>
+
+                    <div style="margin-top:1rem;font-size:.85rem;color:var(--text-light);text-align:center">
+                        By placing your order, you agree to our Terms of Service and Privacy Policy
+                    </div>
+                </aside>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <span class="red">eLite</span>Partz
+                    </div>
+                    <p class="footer-description">Your trusted partner for premium automotive parts and accessories. Quality guaranteed, service excellence delivered.</p>
+                   
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                      
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="engine.html">Engine & Drive Train</a></li>
+                        <li><a href="suspension.html">Suspension & Handling</a></li>
+                        <li><a href="brake-wheel.html">Brakes & Wheel</a></li>
+                        <li><a href="interior.html">Interior & Aerodynamics</a></li>
+                        <li><a href="lighting.html">Lighting & Electronics</a></li>
+                    </ul>
+                </div>
+
+              
+
+                 <div class="footer-section">
+                    <h4 class="footer-title">Contact Info</h4>
+                    <div class="contact-info">
+                        <p>📞 +1 305-765-1567</p>
+                        <p>✉️ orders@elitepartshelf.com</p>
+                        <p>🕒 Mon-Fri: 8AM-8PM EST<br>Sat-Sun: 9AM-6PM EST</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>© 2025 eLite Partz. All rights reserved.</p>
+                   
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <!-- EmailJS browser SDK (supported) -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <script>
+        // Firebase Setup
+        const firebaseConfig = {
+            apiKey: "AIzaSyByl4Dx-l-eRlIeFWIcjKZnPzI5Xy3VEmE",
+            authDomain: "car-parts-982c2.firebaseapp.com",
+            projectId: "car-parts-982c2",
+            storageBucket: "car-parts-982c2.appspot.com",
+            messagingSenderId: "197147024479",
+            appId: "1:197147024479:web:474ada8a3d7f8aa3c08fea",
+            measurementId: "G-FWE4BB06WH"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        const userId = localStorage.getItem('userId') || 'guest';
+
+        function formatCurrency(v){
+            return `$${v.toFixed(2)}`;
+        }
+
+        // Helper: normalize image values similar to cart.html (data URIs, base64, URLs, arrays, objects)
+        function normalizeImage(src){
+            if (!src) return 'Image_fx (8).jpg';
+            if (Array.isArray(src)) return normalizeImage(src[0]);
+            if (typeof src === 'object'){
+                if (src.url) return normalizeImage(src.url);
+                if (src.downloadURL) return normalizeImage(src.downloadURL);
+                if (src.downloadUrl) return normalizeImage(src.downloadUrl);
+                if (src.image) return normalizeImage(src.image);
+                if (src.base64) {
+                    const b = String(src.base64 || '').replace(/[\r\n\s]+/g,'');
+                    return b.startsWith('data:') ? b : ('data:image/jpeg;base64,' + b.replace(/^\//,''));
+                }
+                return 'Image_fx (8).jpg';
+            }
+            const s = String(src || '').replace(/[\r\n\t]+/g,'').trim();
+            if (!s) return 'Image_fx (8).jpg';
+            if (s.startsWith('data:')) return s;
+            if (/^\/\//.test(s) || /^https?:\/\//i.test(s)) return s;
+            if (s.indexOf('base64,') !== -1) return s.startsWith('data:') ? s : ('data:image/jpeg;base64,' + s.split('base64,').pop().replace(/\s+/g,''));
+            const candidate = s.replace(/\s+/g, '');
+            if (/^(\/9j|4AAQ|iVBOR|R0lG)/.test(candidate)){
+                const cleaned = candidate.replace(/^\//,'');
+                const mime = cleaned.startsWith('iVBOR') ? 'image/png' : 'image/jpeg';
+                return `data:${mime};base64,${cleaned}`;
+            }
+            if (/^[A-Za-z0-9+/=]+$/.test(candidate) && candidate.length > 80) return 'data:image/jpeg;base64,' + candidate;
+            return s;
+        }
+
+        // Load order items from cart (reads 'cart' collection for current user)
+        async function loadOrderSummary(){
+            const orderItemsDiv = document.getElementById('orderItems');
+            orderItemsDiv.innerHTML = '<p style="color:var(--text-light);font-size:.9rem">Loading...</p>';
+
+            try{
+                const snapshot = await db.collection('cart').where('userId', '==', userId).get();
+                const items = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+                if(!items.length){
+                    orderItemsDiv.innerHTML = '<p style="color:var(--text-light);font-size:.9rem">No items in cart</p>';
+                    return;
+                }
+
+                let html = '';
+                let subtotal = 0;
+
+                items.forEach(item => {
+                    const qty = item.qty || 1;
+                    const price = Number(item.price) || 0;
+                    const itemTotal = price * qty;
+                    subtotal += itemTotal;
+
+                    const imgSrc = normalizeImage(item.image || item.images || item.imageUrl || '');
+
+                    html += `<div class="order-item">
+                        <div class="item-thumb" style="background-image:url('${imgSrc.replace(/'/g, "\\'")}')"></div>
+                        <div class="item-info">
+                            <div class="item-name">${item.name || ''}</div>
+                            <div class="item-qty">Qty: ${qty}</div>
+                        </div>
+                        <div class="item-price">${formatCurrency(itemTotal)}</div>
+                    </div>`;
+                });
+
+                orderItemsDiv.innerHTML = html;
+
+                const tax = subtotal * 0.08;
+                const total = subtotal + tax;
+
+                document.getElementById('subtotal').textContent = formatCurrency(subtotal);
+                document.getElementById('tax').textContent = formatCurrency(tax);
+                document.getElementById('total').textContent = formatCurrency(total);
+
+            }catch(err){
+                console.error('Error loading order summary:', err);
+                orderItemsDiv.innerHTML = '<p style="color:var(--primary-red);font-size:.9rem">Error loading items</p>';
+            }
+        }
+
+        // EmailJS configuration
+        // These values were set from your pasted template. Keep them as-is or replace with your account values.
+        const EMAILJS_SERVICE_ID = 'service_559uurl'; // provided
+        const EMAILJS_TEMPLATE_ID = 'template_wpcmpp8'; // template id from your EmailJS dashboard
+        const EMAILJS_USER_ID = 'NUD6n_tR1D8xYlYrB'; // EmailJS public key (user_xxx)
+
+        // Initialize EmailJS client if present
+        try{
+            if (typeof emailjs !== 'undefined' && emailjs && typeof emailjs.init === 'function'){
+                // init only once
+                try{ emailjs.init(EMAILJS_USER_ID); }catch(e){ console.warn('EmailJS init warning:', e); }
+            }
+        }catch(e){ console.warn('EmailJS not available in this environment'); }
+
+        // Handle form submission (async) — collects cart items, saves order, sends email, clears cart
+        async function handleCheckout(event){
+            event.preventDefault();
+
+            const placeBtn = document.getElementById('placeOrderBtn');
+            const placeLabel = document.getElementById('placeOrderLabel');
+            const spinner = document.getElementById('placeOrderSpinner');
+            // disable UI to prevent double submits
+            placeBtn.disabled = true;
+            placeBtn.style.opacity = '0.7';
+            spinner.style.display = 'inline-block';
+            placeLabel.textContent = 'Placing...';
+
+            // collect form values
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value,
+                instructions: document.getElementById('instructions').value,
+                paymentMethod: document.getElementById('paymentMethod').value,
+                orderTotal: document.getElementById('total').textContent,
+                timestamp: new Date().toISOString()
+            };
+
+            try{
+                // fetch cart items for this user
+                const snap = await db.collection('cart').where('userId','==', userId).get();
+                const cartItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+                // add items to the order payload
+                const orderPayload = {
+                    ...formData,
+                    userId: userId,
+                    items: cartItems,
+                    status: 'pending',
+                    createdAt: new Date()
+                };
+
+                // Save order to Firestore
+                const orderRef = await db.collection('orders').add(orderPayload);
+
+                // Prepare email payload (format items as HTML for template)
+                const itemsHtml = cartItems.map(it => `- ${it.name} x${it.qty || 1} @ ${formatCurrency(Number(it.price)||0)}`).join('\n');
+
+                // Send email via EmailJS if configured. Add reply_to so replies go to customer's email.
+                if (typeof emailjs !== 'undefined' && EMAILJS_SERVICE_ID && EMAILJS_TEMPLATE_ID && EMAILJS_USER_ID && EMAILJS_USER_ID !== 'YOUR_EMAILJS_PUBLIC_KEY'){
+                    try{
+                        // Build a readable HTML/text message for the template
+                        const subtotalVal = cartItems.reduce((s,it) => s + ((Number(it.price)||0) * (it.qty||1)), 0);
+                        const taxVal = subtotalVal * 0.08;
+                        const totalVal = subtotalVal + taxVal;
+
+                        const itemsHtmlDetailed = cartItems.map(it => `<li>${(it.name||'Item')} — Qty: ${it.qty||1} — ${formatCurrency((Number(it.price)||0) * (it.qty||1))}</li>`).join('');
+
+                        // Build plain-English item lines for text emails
+                        const itemsTextLines = cartItems.map((it, idx) => {
+                            const qty = it.qty || 1;
+                            const price = Number(it.price) || 0;
+                            const lineTotal = price * qty;
+                            return `${idx+1}) ${it.name || 'Item'} — Qty: ${qty} — Unit: ${formatCurrency(price)} — Line: ${formatCurrency(lineTotal)}`;
+                        }).join('\n');
+
+                        // HTML version (kept for templates that render HTML)
+                        const orderHtml = `
+                            <p>Order ID: <strong>${orderRef.id}</strong></p>
+                            <p>Customer: <strong>${orderPayload.fullName}</strong> &nbsp;|&nbsp; ${orderPayload.email} &nbsp;|&nbsp; ${orderPayload.phone}</p>
+                            <p>Address: ${orderPayload.address}</p>
+                            <p>Payment Method: ${orderPayload.paymentMethod || 'N/A'}</p>
+                            <p>Instructions: ${orderPayload.instructions || 'None'}</p>
+                            <h4>Items</h4>
+                            <ul>${itemsHtmlDetailed}</ul>
+                            <p>Subtotal: ${formatCurrency(subtotalVal)}</p>
+                            <p>Tax (8%): ${formatCurrency(taxVal)}</p>
+                            <p><strong>Total: ${formatCurrency(totalVal)}</strong></p>
+                        `;
+
+                        // Plain English summary for message_text and for templates expecting {{message}}
+                        const orderText = [];
+                        orderText.push(`Order ID: ${orderRef.id}`);
+                        orderText.push(`Customer: ${orderPayload.fullName} | ${orderPayload.email} | ${orderPayload.phone}`);
+                        orderText.push(`Address: ${orderPayload.address}`);
+                        orderText.push(`Payment Method: ${orderPayload.paymentMethod || 'N/A'}`);
+                        orderText.push(`Instructions: ${orderPayload.instructions || 'None'}`);
+                        orderText.push('');
+                        orderText.push('Items:');
+                        orderText.push(itemsTextLines);
+                        orderText.push('');
+                        orderText.push(`Subtotal: ${formatCurrency(subtotalVal)}`);
+                        orderText.push(`Tax (8%): ${formatCurrency(taxVal)}`);
+                        orderText.push(`Total: ${formatCurrency(totalVal)}`);
+
+                        const orderTextPlain = orderText.join('\n');
+
+                        const templateParams = {
+                            to_email: 'orders@elitepartshelf.com', // primary recipient (also set in template)
+                            reply_to: orderPayload.email, // ensures reply goes to customer
+                            order_id: orderRef.id,
+                            name: orderPayload.fullName || '', // maps to {{name}} in your template
+                            fullName: orderPayload.fullName,
+                            email: orderPayload.email,
+                            phone: orderPayload.phone,
+                            address: orderPayload.address,
+                            instructions: orderPayload.instructions || '',
+                            paymentMethod: orderPayload.paymentMethod || '',
+                            orderTotal: orderPayload.orderTotal || '',
+                            items_list: itemsHtml,
+                            // Provide both versions: HTML and clean plain text.
+                            message: orderTextPlain, // also set to plain text so {{message}} shows readable text
+                            message_text: orderTextPlain // preferred for templates using this variable
+                        };
+
+                        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams);
+                        console.debug('EmailJS: order email sent');
+                    } catch (emailErr){
+                        // EmailJS may respond with a 418 if the SDK endpoint/version is unsupported or public key/origin issues.
+                        console.error('EmailJS send error:', emailErr);
+                        try{
+                            if (emailErr && emailErr.r){
+                                console.error('EmailJS response details:', emailErr.r);
+                                // helpful message when SDK returns 418
+                                if (emailErr.r.status === 418){
+                                    console.warn('EmailJS 418: Unsupported SDK version or misconfigured SDK. Ensure you are using @emailjs/browser v3+ and that the public key (user id) is valid and origins are allowed in EmailJS dashboard. See https://www.emailjs.com/docs/sdk/installation/');
+                                }
+                            }
+                        }catch(loggingErr){ console.warn('Error logging EmailJS error details', loggingErr); }
+                        // non-fatal: continue to clearing cart
+                    }
+                } else {
+                    console.warn('EmailJS not configured. Set EMAILJS_TEMPLATE_ID and EMAILJS_USER_ID to enable email sending.');
+                }
+
+                // Clear cart after successful order save
+                const batch = db.batch();
+                const cartSnap = await db.collection('cart').where('userId','==', userId).get();
+                cartSnap.docs.forEach(doc => batch.delete(doc.ref));
+                await batch.commit();
+
+                alert('Order placed successfully! You will receive payment instructions via email.');
+                // redirect to homepage or an order confirmation page
+                window.location.href = 'index.html';
+
+                return;
+
+            } catch(err){
+                console.error('Error placing order:', err);
+                alert('Error placing order. Please try again.');
+            } finally {
+                // restore button state if still on page (errors)
+                try{
+                    if (placeBtn){ placeBtn.disabled = false; placeBtn.style.opacity = '1'; }
+                    if (spinner){ spinner.style.display = 'none'; }
+                    if (placeLabel){ placeLabel.textContent = 'Place Order'; }
+                }catch(e){ /* ignore */ }
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function(){
+            loadOrderSummary();
+        });
+    </script>
+</body>
+</html>

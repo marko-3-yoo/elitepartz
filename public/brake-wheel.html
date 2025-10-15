@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - eLITEPARTZ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-cyan: #164e63;
+            --primary-cyan-dark: #0f3a47;
+            --accent-orange: #dc2626;
+            --accent-orange-dark: #ea580c;
+            --accent-green: #16a34a;
+            --dark-bg: #1f2937;
+            --light-gray: #f1f5f9;
+            --medium-gray: #6b7280;
+            --border-color: #d1d5db;
+            --card-bg: #ecfeff;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 10px -2px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f9fafb;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Compact Header */
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .back-home-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .back-home-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(-4px);
+        }
+
+        .back-arrow {
+            font-size: 18px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logo .elite {
+            color: var(--accent-orange);
+        }
+
+        /* Main Layout */
+        .main-content {
+            margin: 32px 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page-title-section {
+            background: white;
+            padding: 24px 32px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .page-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .products-count {
+            color: var(--medium-gray);
+            font-weight: 500;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .product-image-container {
+            position: relative;
+            background: #f8fafc;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 240px;
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            max-height: 220px;
+            object-fit: contain;
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 12px;
+            line-height: 1.4;
+            min-height: 44px;
+        }
+
+        .product-meta {
+            font-size: 13px;
+            color: var(--medium-gray);
+            margin-bottom: 16px;
+        }
+
+        .product-specs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+            padding: 12px;
+            background: #f9fafb;
+            border-radius: 8px;
+        }
+
+        .spec-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .spec-label {
+            font-size: 11px;
+            color: var(--medium-gray);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .spec-value {
+            font-size: 13px;
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent-orange);
+            margin-bottom: 16px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .btn-add-cart {
+            background: #1e293b;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s;
+            flex: 1;
+        }
+
+        .btn-add-cart:hover {
+            background: #0f172a;
+        }
+
+        .btn-details {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .btn-details:hover {
+            background: #15803d;
+        }
+
+        .btn-place-order {
+            background: var(--accent-orange);
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 15px;
+            width: 100%;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-place-order:hover {
+            background: var(--accent-orange-dark);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 2000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            animation: modalSlideIn 0.3s ease-out;
+            position: relative;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-image-section {
+            background: #f8fafc;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .modal-main-image {
+            max-width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .modal-thumbnails {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .modal-thumb {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 2px solid #e2e8f0;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .modal-thumb:hover {
+            border-color: var(--primary-cyan);
+        }
+
+        .modal-thumb.selected {
+            border-color: var(--accent-orange);
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+        }
+
+        .modal-details-section {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 8px;
+            line-height: 1.3;
+        }
+
+        .modal-model {
+            color: var(--medium-gray);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .modal-specs {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: #1f2937;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+
+        .spec-value {
+            color: var(--medium-gray);
+            font-weight: 500;
+        }
+
+        .modal-price {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-actions .btn-add-cart {
+            flex: 1;
+            padding: 14px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 80px 32px;
+            color: var(--medium-gray);
+            background: white;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .empty-state h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #1f2937;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .header-content {
+                flex-wrap: wrap;
+                gap: 12px;
+            }
+
+            .back-home-btn {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .modal-content {
+                grid-template-columns: 1fr;
+                margin: 20px;
+            }
+
+            .modal-details-section {
+                padding: 24px;
+            }
+
+            .modal-image-section {
+                padding: 24px;
+            }
+
+            .page-title-section {
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 22px;
+            }
+        }
+
+        .header-right { display:flex; align-items:center; gap:12px; }
+
+        @media (max-width: 480px) {
+            .header-content { flex-wrap: wrap; gap:8px; }
+            .header-right { width:100%; display:flex; justify-content:flex-end; }
+            .back-home-btn {
+                padding: 6px 10px;
+                font-size: 13px;
+            }
+            .logo { order: -1; }
+            .cart-btn .cart-text { display: none; }
+            .back-home-btn span:not(:first-child) { display:inline; }
+            @media (max-width: 360px) {
+                .back-home-btn { padding:6px 8px; }
+                .cart-btn .cart-text { display: none; }
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal-content {
+                margin: 10px;
+            }
+
+            .modal-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <a href="index.html" class="back-home-btn">
+                        <span class="back-arrow">←</span>
+                        <span>Back to Home</span>
+                    </a>
+                    <a href="index.html" class="logo">
+                        <span class="elite">eLITE</span>PARTZ
+                    </a>
+                </div>
+                <div class="header-right">
+                    <a href="cart.html" class="back-home-btn cart-btn" title="View Cart">🛒 <span class="cart-text">Go to Cart</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="main-content">
+                <div class="page-title-section">
+                    <h1 class="page-title" id="categoryTitle">Brakes & Wheels</h1>
+                    <p class="products-count" id="productsCount">Loading products...</p>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be dynamically loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-image-section" id="modalImageSection">
+                <!-- Images will be populated here -->
+            </div>
+            <div class="modal-details-section">
+                <div>
+                    <h2 class="modal-title" id="modalTitle"></h2>
+                    <p class="modal-model" id="modalModel"></p>
+                    
+                    <div class="modal-specs" id="modalSpecs">
+                        <!-- Specs will be populated here -->
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="modal-price" id="modalPrice"></div>
+                    <div class="modal-actions">
+                        <button id="modalAddToCartBtn" class="btn-add-cart">
+                            <span>🛒</span>
+                            <span>ADD TO CART</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyByl4Dx-l-eRlIeFWIcjKZnPzI5Xy3VEmE",
+            authDomain: "car-parts-982c2.firebaseapp.com",
+            projectId: "car-parts-982c2",
+            storageBucket: "car-parts-982c2.appspot.com",
+            messagingSenderId: "197147024479",
+            appId: "1:197147024479:web:474ada8a3d7f8aa3c08fea",
+            measurementId: "G-FWE4BB06WH"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let currentProduct = null;
+        let currentImageIndex = 0;
+        let quantities = {};
+
+        // Generate or retrieve unique user ID
+        function getUserId() {
+            let userId = localStorage.getItem('userId');
+            if (!userId) {
+                // Generate a unique user ID using timestamp + random string
+                userId = 'user_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('userId', userId);
+                console.log('Generated new user ID:', userId);
+            }
+            return userId;
+        }
+
+        const userId = getUserId();
+
+        function normalizeImage(src) {
+            if (!src) return 'Image_fx (8).jpg';
+            if (typeof src === 'object') {
+                if (src.url) return src.url;
+                if (src.downloadURL) return src.downloadURL;
+                if (src.downloadUrl) return src.downloadUrl;
+                if (src.base64) return String(src.base64).startsWith('data:') ? String(src.base64) : ('data:image/jpeg;base64,' + String(src.base64));
+                if (src.image) return normalizeImage(src.image);
+                return 'Image_fx (8).jpg';
+            }
+            const sRaw = String(src).trim();
+            if (!sRaw) return 'Image_fx (8).jpg';
+            if (sRaw.startsWith('data:')) return sRaw;
+            if (/^\/\/|^https?:\/\//i.test(sRaw)) return sRaw;
+            if (sRaw.indexOf('base64,') !== -1) return sRaw;
+            if (/^(\/9j|4AAQ|iVBOR|R0lG)/.test(sRaw)) {
+                const mime = sRaw.startsWith('iVBOR') ? 'image/png' : 'image/jpeg';
+                return `data:${mime};base64,${sRaw}`;
+            }
+            const cleaned = sRaw.replace(/\s+/g, '');
+            if (/^[A-Za-z0-9+/=]+$/.test(cleaned) && cleaned.length > 80) {
+                return 'data:image/jpeg;base64,' + cleaned;
+            }
+            return sRaw;
+        }
+
+        function swapModalImage(idx) {
+            currentImageIndex = idx;
+            updateModalImage();
+        }
+
+        function addToCart(product, qty) {
+            const imgValue = (product.images && product.images[0]) || product.image || '';
+            const img = normalizeImage(imgValue);
+            const payload = {
+                userId: userId,
+                productId: product.id || null,
+                name: product.name || '',
+                price: Number(product.price) || 0,
+                image: img,
+                qty: Number(qty) || 1,
+                addedAt: new Date(),
+                category: product.category || 'brakes'
+            };
+            db.collection('cart').add(payload).then((ref) => {
+                console.debug('cart.added id=', ref.id, payload);
+                alert('Added to cart!');
+            }).catch((err) => {
+                console.error('addToCart error', err);
+                alert('Error adding to cart: ' + err.message);
+            });
+        }
+
+        function handleAddToCart(productId) {
+            const product = window.productsData.find(p => p.id === productId);
+            if (product) {
+                const qty = quantities[productId] || 1;
+                addToCart(product, qty);
+            }
+        }
+
+        function handleModalAddToCart() {
+            if (currentProduct) {
+                const qty = quantities[currentProduct.id] || 1;
+                addToCart(currentProduct, qty);
+            }
+        }
+
+        async function loadBrakeWheelProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            const productsCount = document.getElementById('productsCount');
+            
+            productsGrid.innerHTML = '<p style="padding: 40px; text-align: center;">Loading products...</p>';
+            
+            try {
+                // Query only products where category field equals 'suspension'
+                const snapshot = await db.collection('parts').where('category', '==', 'brakes').get();
+                const products = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+                
+                productsCount.textContent = products.length + ' products found';
+                
+                if (products.length === 0) {
+                    productsGrid.innerHTML = '<div class="empty-state"><h3>No products found in this category.</h3></div>';
+                    window.productsData = [];
+                    return;
+                }
+                
+                productsGrid.innerHTML = '';
+                
+                products.forEach(product => {
+                    const card = document.createElement('div');
+                    card.className = 'product-card';
+
+                    const imgContainer = document.createElement('div');
+                    imgContainer.className = 'product-image-container';
+                    const imgEl = document.createElement('img');
+                    imgEl.className = 'product-image';
+                    const imgValue = (product.images && product.images[0]) || product.image || '';
+                    const imgSrc = normalizeImage(imgValue);
+                    imgEl.src = imgSrc;
+                    imgEl.alt = product.name || 'Product';
+                    imgEl.onerror = function() { this.src = 'Image_fx (8).jpg'; };
+                    imgContainer.appendChild(imgEl);
+
+                    const info = document.createElement('div');
+                    info.className = 'product-info';
+
+                    const title = document.createElement('div');
+                    title.className = 'product-title';
+                    title.textContent = product.name || 'Untitled Product';
+
+                    const meta = document.createElement('div');
+                    meta.className = 'product-meta';
+                    meta.textContent = `Model: ${product.model || 'Premium Series'}`;
+
+                    const specs = document.createElement('div');
+                    specs.className = 'product-specs';
+                    specs.innerHTML = `
+                        <div class="spec-item"><span class="spec-label">Category</span><span class="spec-value">Brakes & Wheels</span></div>
+                        <div class="spec-item"><span class="spec-label">Condition</span><span class="spec-value">${product.condition || 'New'}</span></div>
+                        <div class="spec-item"><span class="spec-label">Warranty</span><span class="spec-value">${product.warranty || '1 Year'}</span></div>
+                        <div class="spec-item"><span class="spec-label">Material</span><span class="spec-value">${product.material || 'Premium Grade'}</span></div>
+                    `;
+
+                    const price = document.createElement('div');
+                    price.className = 'product-price';
+                    price.textContent = `$${product.price ? product.price.toFixed(2) : '0.00'}`;
+
+                    const actions = document.createElement('div');
+                    actions.className = 'product-actions';
+                    const btnCart = document.createElement('button');
+                    btnCart.className = 'btn-add-cart';
+                    btnCart.innerHTML = `<span>🛒</span><span>Add to Cart</span>`;
+                    btnCart.onclick = function() { handleAddToCart(product.id); };
+                    const btnDetails = document.createElement('button');
+                    btnDetails.className = 'btn-details';
+                    btnDetails.textContent = 'Details';
+                    btnDetails.onclick = function() { showProductModal(product.id); };
+                    actions.appendChild(btnCart);
+                    actions.appendChild(btnDetails);
+
+                    info.appendChild(title);
+                    info.appendChild(meta);
+                    info.appendChild(specs);
+                    info.appendChild(price);
+                    info.appendChild(actions);
+
+                    card.appendChild(imgContainer);
+                    card.appendChild(info);
+                    productsGrid.appendChild(card);
+                });
+                
+                window.productsData = products;
+            } catch (error) {
+                console.error('Error loading products:', error);
+                productsGrid.innerHTML = '<div class="empty-state"><h3>Error loading products.</h3><p>Please try again later.</p></div>';
+                window.productsData = [];
+            }
+        }
+
+        function showProductModal(productId) {
+            const product = window.productsData.find(p => p.id === productId);
+            if (!product) return;
+            
+            currentProduct = product;
+            currentImageIndex = 0;
+            
+            document.getElementById('modalTitle').textContent = product.name || 'Product Details';
+            document.getElementById('modalPrice').textContent = `$${product.price ? product.price.toFixed(2) : '0.00'}`;
+            document.getElementById('modalModel').textContent = `Model: ${product.model || 'Premium Series'}`;
+            
+            const specsHtml = `
+                <div class="spec-row">
+                    <span class="spec-label">Category</span>
+                    <span class="spec-value">Brakes & Wheels</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Condition</span>
+                    <span class="spec-value">${product.condition || 'New'}</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Warranty</span>
+                    <span class="spec-value">${product.warranty || '1 Year'}</span>
+                </div>
+                <div class="spec-row">
+                    <span class="spec-label">Material</span>
+                    <span class="spec-value">${product.material || 'Premium Grade'}</span>
+                </div>
+            `;
+            document.getElementById('modalSpecs').innerHTML = specsHtml;
+            
+            updateModalImage();
+            document.getElementById('productModal').classList.add('show');
+            document.getElementById('modalAddToCartBtn').onclick = function () {
+                const qty = quantities[currentProduct.id] || 1;
+                addToCart(currentProduct, qty);
+            };
+        }
+
+        function updateModalImage() {
+            const imagesField = currentProduct.images || (currentProduct.image ? [currentProduct.image] : []);
+            const images = Array.isArray(imagesField) ? imagesField : [imagesField];
+            const container = document.getElementById('modalImageSection');
+            container.innerHTML = '';
+
+            const mainImg = document.createElement('img');
+            mainImg.className = 'modal-main-image';
+            mainImg.src = normalizeImage(images[currentImageIndex] || '');
+            mainImg.alt = currentProduct.name || 'Product';
+            mainImg.onerror = function() { this.src = 'Image_fx (8).jpg'; };
+            container.appendChild(mainImg);
+
+            if (images.length > 1) {
+                const thumbs = document.createElement('div');
+                thumbs.className = 'modal-thumbnails';
+                images.forEach((img, idx) => {
+                    const t = document.createElement('img');
+                    t.className = 'modal-thumb' + (idx === currentImageIndex ? ' selected' : '');
+                    t.src = normalizeImage(img || '');
+                    t.alt = `${currentProduct.name || 'Product'} - ${idx+1}`;
+                    t.onerror = function() { this.src = 'Image_fx (8).jpg'; };
+                    t.addEventListener('click', function() {
+                        currentImageIndex = idx;
+                        updateModalImage();
+                    });
+                    thumbs.appendChild(t);
+                });
+                container.appendChild(thumbs);
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').classList.remove('show');
+        }
+
+        window.onload = loadBrakeWheelProducts;
+        window.showProductModal = showProductModal;
+        window.swapModalImage = swapModalImage;
+        window.closeModal = closeModal;
+        window.handleAddToCart = handleAddToCart;
+    </script>
+</body>
+</html>

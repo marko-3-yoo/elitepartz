@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Reviews - AutoPartz</title>
+
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+ 
+
+
+  <style>
+  /* Theme variables aligned with index.html */
+  :root{
+    --primary-red: #dc2626;
+    --primary-red-dark: #b91c1c;
+    --accent-green: #10b981;
+    --dark-bg: #1f2937;
+    --light-gray: #f9fafb;
+    --medium-gray: #6b7280;
+    --border-color: #e5e7eb;
+    --text-dark: #111827;
+    --text-light: #6b7280;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 6px 18px rgba(16,24,40,0.06);
+    --shadow-lg: 0 12px 36px rgba(16,24,40,0.08);
+  }
+
+  /* Base layout consistent with other pages */
+  html,body{height:100%;}
+  body{
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    margin:0;
+    background: #ffffff;
+    color: var(--text-dark);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.6;
+  }
+  .container{ max-width:1400px; margin:0 auto; padding:0 1rem; }
+
+  /* Page header */
+  .page-header{
+    background: linear-gradient(135deg, rgba(249,250,251,0.9), rgba(243,244,246,0.9));
+    padding: 2.25rem 0 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+  }
+  .page-title{
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin: 0 0 0.25rem;
+  }
+  .page-description{ color: var(--text-light); margin:0; font-size:1rem; }
+
+  /* Social links */
+  .logo-img { height: 80px; width: auto; max-width: 220px; transition: all 0.2s; }
+  @media (max-width:600px){ .logo-img{ height:56px; max-width:160px; } }
+  .social-links { margin-top: 1.5rem; }
+  .social-title { font-size: 1rem; font-weight: 600; color: var(--text-dark); margin-bottom: 0.8rem; }
+  .social-icons { display: flex; gap: 1rem; }
+  .social-link {
+    display: flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; background: var(--primary-red); color: #fff; border-radius: 8px;
+    text-decoration: none; transition: all 0.25s ease; font-size: 1.1rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .social-link:hover { background: var(--primary-red-dark); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .social-link i { transition: transform 0.2s ease; }
+  .social-link:hover i { transform: scale(1.05); }
+
+  /* Stats & breakdown */
+  .reviews-section { padding-top: 1.5rem; padding-bottom: 3rem; }
+  .reviews-stats {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px;
+    align-items: stretch; margin-bottom: 1.5rem;
+  }
+  @media (max-width: 900px){ .reviews-stats { grid-template-columns: 1fr; } }
+
+  .stat-card, .breakdown-card {
+    border: 1px solid var(--border-color); border-radius: 12px; background: #fff;
+    padding: 20px; box-shadow: var(--shadow-md);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+  }
+  .stat-card:hover, .breakdown-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+  .rating-headline { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  .rating-value { font-size:40px; font-weight:800; color:var(--text-dark); line-height:1; }
+  .rating-stars { color:#f59e0b; font-size:18px; display:inline-flex; gap:2px; }
+  .rating-subline { color:var(--text-light); font-size:14px; }
+
+  .breakdown-row {
+    display: grid; grid-template-columns: 72px 1fr 56px; gap: 12px; align-items: center;
+    margin: 8px 0;
+  }
+  .breakdown-label { color: var(--text-light); font-size: 13px; }
+  .progress { height: 12px; background: #f3f4f6; border-radius: 999px; overflow:hidden; }
+  .progress > span {
+    display:block; height:100%;
+    background: linear-gradient(90deg, var(--primary-red), var(--accent-green));
+    width:0%;
+    transition: width 600ms cubic-bezier(.2,.9,.2,1);
+  }
+  .breakdown-count { text-align:right; color:var(--text-dark); font-size:13px; font-weight:700; }
+
+  /* Toolbar and filters */
+  .reviews-toolbar {
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+    margin:18px 0 20px;
+  }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; }
+  .chip {
+    border:1px solid var(--border-color); border-radius:999px; padding:8px 14px; background:#fff;
+    color:var(--text-dark); font-weight:600; font-size:13px; cursor:pointer;
+    box-shadow: var(--shadow-sm); transition: all 180ms ease;
+  }
+  .chip:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .chip.active { background: var(--primary-red); color: white; border-color: var(--primary-red); box-shadow: var(--shadow-lg); }
+
+  .sorter { display:inline-flex; gap:8px; align-items:center; font-size:14px; color:var(--text-dark); }
+  .sorter select {
+    border:1px solid var(--border-color); border-radius:8px; padding:8px 10px; background:#fff; color:var(--text-dark);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Reviews grid / cards */
+  .reviews-grid {
+    display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:18px;
+  }
+  @media (max-width:1000px){ .reviews-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width:640px){ .reviews-grid { grid-template-columns: 1fr; } }
+
+  .review-card {
+    border:1px solid var(--border-color); border-radius:12px; background:#fff;
+    padding:18px; box-shadow: var(--shadow-sm); transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  .review-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+
+  .review-header { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .reviewer-avatar {
+    width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+    color:#fff; font-weight:800; letter-spacing:0.02em; box-shadow: var(--shadow-sm);
+  }
+  .reviewer-info h4 { margin:0; font-size:15px; font-weight:700; }
+  .review-meta { color:var(--text-light); font-size:12px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+
+  .badge-verified {
+    display:inline-flex; gap:6px; align-items:center; font-size:11px; font-weight:700;
+    color:#166534; background:#ecfdf5; border:1px solid #bbf7d0; border-radius:999px; padding:4px 8px;
+  }
+
+  .review-rating { color:#f59e0b; font-size:14px; margin-bottom:8px; }
+  .review-product { margin:8px 0 6px; font-size:14px; color:var(--text-dark); font-weight:600; }
+  .review-text {
+    color:var(--text-dark); font-size:14px; line-height:1.6;
+    background: var(--light-gray); border-radius:10px; padding:12px; border:1px solid var(--border-color);
+  }
+
+  .reviews-pagination { display:flex; justify-content:center; gap:8px; margin-top:22px; }
+  .page-btn {
+    border:1px solid var(--border-color); background:#fff; color:var(--text-dark); padding:8px 12px; border-radius:10px; font-weight:700; cursor:pointer;
+    transition: all 160ms ease;
+  }
+  .page-btn.active, .page-btn:hover { background:var(--text-dark); color:#fff; border-color:var(--text-dark); box-shadow:var(--shadow-md); }
+
+  .reviews-actions { text-align:center; margin-top:2rem; }
+  .btn { display:inline-block; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:700; }
+  .btn.btn-primary { background: var(--primary-red); border: 1px solid var(--primary-red); color:#fff; box-shadow: var(--shadow-md); }
+  .btn.btn-primary:hover { background: var(--primary-red-dark); border-color: var(--primary-red-dark); transform: translateY(-3px); }
+
+  /* small helpers */
+  .animate-fade-up { opacity:1; transform:none; transition: all 320ms ease; }
+  .delay-1{ transition-delay:60ms; } .delay-2{ transition-delay:120ms; }
+
+  @media (max-width:480px){
+    .page-title{ font-size:1.5rem; }
+    .rating-value{ font-size:32px; }
+  }
+  </style>
+</head>
+<body>
+
+
+  <main>
+     
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title animate-fade-up">Customer Reviews</h1>
+        <p class="page-description animate-fade-up delay-1">Real feedback from verified customers</p>
+      </div>
+    </section>
+
+     
+    <section class="reviews-section">
+      <div class="container">
+    
+        <div class="reviews-stats animate-fade-up delay-2">
+          <div class="stat-card">
+            <div class="rating-headline">
+              <div class="rating-value" id="avgRatingValue">4.8</div>
+              <div>
+                <div class="rating-stars" id="avgRatingStars" aria-label="Average rating">
+                   stars injected 
+                </div>
+                <div class="rating-subline">
+                  Based on <strong id="totalReviews">0</strong> verified reviews
+                </div>
+              </div>
+            </div>
+            <div class="rating-subline" style="margin-top:4px;">
+              95% of customers recommend eLitePartz
+            </div>
+          </div>
+
+          <div class="breakdown-card">
+            <div class="breakdown-row">
+              <div class="breakdown-label">5 stars</div>
+              <div class="progress"><span id="bar-5"></span></div>
+              <div class="breakdown-count" id="count-5">0</div>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-label">4 stars</div>
+              <div class="progress"><span id="bar-4"></span></div>
+              <div class="breakdown-count" id="count-4">0</div>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-label">3 stars</div>
+              <div class="progress"><span id="bar-3"></span></div>
+              <div class="breakdown-count" id="count-3">0</div>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-label">2 stars</div>
+              <div class="progress"><span id="bar-2"></span></div>
+              <div class="breakdown-count" id="count-2">0</div>
+            </div>
+            <div class="breakdown-row">
+              <div class="breakdown-label">1 star</div>
+              <div class="progress"><span id="bar-1"></span></div>
+              <div class="breakdown-count" id="count-1">0</div>
+            </div>
+          </div>
+        </div>
+
+         
+        <div class="reviews-toolbar">
+          <div class="filters" role="group" aria-label="Filter by rating">
+            <button class="chip active" data-rating="0">All</button>
+            <button class="chip" data-rating="5">5★</button>
+            <button class="chip" data-rating="4">4★</button>
+            <button class="chip" data-rating="3">3★</button>
+          </div>
+          <div class="sorter">
+            <label for="sortSelect">Sort</label>
+            <select id="sortSelect" aria-label="Sort reviews">
+              <option value="recent" selected>Most recent</option>
+              <option value="rating_desc">Highest rating</option>
+              <option value="rating_asc">Lowest rating</option>
+            </select>
+          </div>
+        </div>
+
+         
+        <div class="reviews-grid" id="allReviewsGrid"></div>
+
+         
+        <div class="reviews-pagination" id="reviewsPagination"></div>
+
+        <div class="reviews-actions">
+          <a href="index.html#best-sellers" class="btn btn-primary">Shop and Leave a Review</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+   
+
+ 
+  <script>
+    // Realistic, cleaned-up reviews with some locations and verified flag
+    const reviewsData = [
+      { reviewer: "Michael Rostand", initials: "MR", location: "San Diego, CA", date: "June 15, 2025", rating: 5, product: "High-Performance Turbo Kit", text: "Absolutely incredible! The power gains are massive and the quality is top-notch. Installation was straightforward with excellent instructions.", verified: true },
+      { reviewer: "Sarah Reilly", initials: "SR", location: "Vancouver, BC", date: "March 28, 2025", rating: 5, product: "Carbon Fiber Cold Air Intake", text: "Took me a bit long to get a reply but the carbon fiber finish looks stunning in the engine bay.", verified: true },
+      { reviewer: "David Janowitz", initials: "DJ", location: "Austin, TX", date: "March 20, 2025", rating: 4, product: "Adjustable Coilover Suspension", text: "Great suspension setup. The adjustability is fantastic and the ride quality is excellent. Installation took some time but worth it.", verified: true },
+      { reviewer: "Emma Wilson", initials: "EW", location: "Manchester, UK", date: "Febuary 15, 2025", rating: 3, product: "Big Brake Kit 6-Piston", text: "Package arrived with a slight damage! But Stopping power is incredible and they look amazing behind the wheels.", verified: true },
+      { reviewer: "Diego Martinez", initials: "DM", location: "La Plata, BA", date: "January 10, 2025", rating: 5, product: "LED Headlight Assembly", text: "Perfect upgrade! The LED lights are super bright and the sequential turn signals look amazing. Easy plug-and-play installation.", verified: true },
+      { reviewer: "Lina Anderson", initials: "LA", location: "Portland, OR", date: "December 5, 2024", rating: 4, product: "Carbon Fiber Front Splitter", text: "Excellent quality carbon fiber and the fitment is perfect. Really transforms the front end appearance. Installation was straightforward.", verified: true },
+      { reviewer: "Wei Zhang", initials: "WZ", location: "Lujiazui Shanghai", date: "November 30, 2024", rating: 4, product: "Performance Exhaust System", text: "Love the sound! Deep and aggressive without being too loud. The titanium tips look fantastic and the performance gains are noticeable but it took so long for me to get a reply.", verified: true },
+      { reviewer: "Amanda Foster", initials: "AF", location: "Nashville, TN", date: "November 25, 2024", rating: 5, product: "Racing Steering Wheel", text: "Perfect for track days! The grip is excellent and the carbon fiber details are beautiful. Really enhances the driving experience.", verified: true },
+      { reviewer: "Carl Jonas", initials: "CJ", location: "Phoenix, AZ", date: "November 20, 2024", rating: 4, product: "High-Performance Turbo Kit", text: "Solid turbo kit with great power gains. Installation requires expertise but the results are worth it. Quality components throughout.", verified: true },
+      { reviewer: "Jennifer Lee", initials: "JL", location: "Seattle, WA", date: "November 15, 2024", rating: 5, product: "Adjustable Coilover Suspension", text: "Best suspension upgrade I've made! The handling improvement is dramatic and the adjustability allows perfect tuning for any situation.", verified: true },
+      { reviewer: "Mark Davis", initials: "MD", location: "Denver, CO", date: "November 10, 2024", rating: 5, product: "Carbon Fiber Cold Air Intake", text: "Excellent product with noticeable performance gains. The carbon fiber construction is top quality and the installation was simple.", verified: true },
+      { reviewer: "Rachel Brown", initials: "RB", location: "Toronto, ON", date: "November 5, 2024", rating: 4, product: "LED Headlight Assembly", text: "Great upgrade from stock headlights. Much brighter and the styling is modern. Installation took about 2 hours but very manageable.", verified: true },
+      { reviewer: "Kevin Taylor", initials: "KT", location: "Dallas, TX", date: "October 30, 2024", rating: 5, product: "Big Brake Kit 6-Piston", text: "Outstanding brake performance! The stopping power is incredible and they handle track use perfectly. Highly recommended for serious drivers.", verified: true },
+      { reviewer: "Nicole Garcia", initials: "NG", location: "San Jose, CA", date: "October 25, 2024", rating: 5, product: "Performance Exhaust System", text: "Perfect exhaust note! Not too loud for daily driving but sounds amazing under acceleration. The build quality is exceptional.", verified: true },
+      { reviewer: "Steven White", initials: "SW", location: "Chicago, IL", date: "October 20, 2024", rating: 4, product: "Carbon Fiber Front Splitter", text: "High quality carbon fiber with perfect fitment. Really changes the look of the car and the aerodynamic benefits are noticeable at speed.", verified: true },
+      { reviewer: "Michelle Clark", initials: "MC", location: "Boston, MA", date: "October 15, 2024", rating: 5, product: "Racing Steering Wheel", text: "Amazing steering wheel! The feel is incredible and it looks fantastic. Perfect for both street and track use. Highly recommended!", verified: true },
+      { reviewer: "Alex Parker", initials: "AP", location: "San Francisco, CA", date: "October 10, 2024", rating: 5, product: "Performance Air Filter", text: "A simple but effective upgrade. I can feel the engine breathing better, and it was a breeze to install. Great value for the price.", verified: true },
+      { reviewer: "Brian Gomez", initials: "BG", location: "El Paso, TX", date: "October 5, 2024", rating: 5, product: "Vented Fenders", text: "These fenders look absolutely stunning on the car. The fitment was spot on and they give the car such an aggressive look. Worth every penny.", verified: true },
+      { reviewer: "Christina Hall", initials: "CH", location: "Orlando, FL", date: "September 28, 2024", rating: 5, product: "Tow Hook Strap", text: "Great quality tow strap that adds a nice touch of motorsport flair to the car. It feels very durable and was easy to install.", verified: true },
+      { reviewer: "Daniel Miller", initials: "DM", location: "Boise, ID", date: "September 22, 2024", rating: 4, product: "Side Skirts", text: "The side skirts completely transformed the look of my car. The quality is excellent and they were surprisingly easy to install. Highly recommend.", verified: true },
+      { reviewer: "Emily Garcia", initials: "EG", location: "Los Angeles, CA", date: "September 15, 2024", rating: 5, product: "Bucket Racing Seats", text: "These seats are a game-changer. The support they provide is incredible, especially on the track. They also look fantastic in the car.", verified: true },
+      { reviewer: "Alex Nguyen", initials: "AN", location: "Houston, TX", date: "September 1, 2024", rating: 5, product: "Performance Oil Filter", text: "Great quality and fast shipping. Will buy again!", verified: true },
+      { reviewer: "Ben Brooks", initials: "BB", location: "Kansas City, MO", date: "August 28, 2024", rating: 5, product: "Aluminum Shift Knob", text: "Feels great in hand and looks awesome.", verified: true },
+      { reviewer: "Catherine Cooper", initials: "CC", location: "Columbus, OH", date: "August 15, 2024", rating: 5, product: "Stainless Steel Brake Lines", text: "Significant improvement in brake feel and response. Highly recommend for any performance build.", verified: true },
+      { reviewer: "Daniel Diaz", initials: "DD", location: "San Antonio, TX", date: "August 1, 2024", rating: 5, product: "LED Fog Lights", text: "Bright and stylish fog lights. They make a big difference in visibility and look great on the car.", verified: true },
+      { reviewer: "Emily Evans", initials: "EE", location: "Raleigh, NC", date: "July 15, 2024", rating: 5, product: "Short Shifter Kit", text: "The short shifter is amazing! Precise shifts and the throw is significantly shorter. A must-have for enthusiasts.", verified: true },
+      { reviewer: "Frank Foster", initials: "FF", location: "Cleveland, OH", date: "July 1, 2024", rating: 5, product: "High-Performance Spark Plugs", text: "These spark plugs are top quality. Improved my engine's performance and fuel efficiency. Highly recommend!", verified: true },
+      { reviewer: "Grace Green", initials: "GG", location: "Minneapolis, MN", date: "June 15, 2024", rating: 5, product: "Oil Catch Can", text: "Great product! Easy to install and works as advertised. No more oil issues!", verified: true },
+      { reviewer: "Henry Hughes", initials: "HH", location: "Philadelphia, PA", date: "May 15, 2024", rating: 5, product: "Throttle Controller", text: "This throttle controller is fantastic. The response is much sharper and it was easy to install.", verified: true },
+      { reviewer: "Jack Jordan", initials: "JJ", location: "Salt Lake City, UT", date: "April 15, 2024", rating: 5, product: "Radiator Cooling Plate", text: "Noticed a drop in engine temperature and the install was a breeze. Highly recommend for track cars.", verified: true },
+      { reviewer: "Karen Kelley", initials: "KK", location: "Sacramento, CA", date: "March 15, 2024", rating: 5, product: "Engine Bay Dress Up Bolts", text: "These dress up bolts are a great addition to my engine bay. They look fantastic and are high quality.", verified: true },
+      { reviewer: "Liam Lewis", initials: "LL", location: "Madison, WI", date: "February 15, 2024", rating: 5, product: "Battery Relocation Kit", text: "This kit is awesome! Made relocating my battery a breeze and the quality is top-notch.", verified: true },
+      { reviewer: "Mia Morgan", initials: "MM", location: "Tampa, FL", date: "January 15, 2024", rating: 5, product: "Fuel Pressure Regulator", text: "Easy to install and works perfectly. My engine runs so much smoother now.", verified: true },
+      { reviewer: "Noah Nelson", initials: "NN", location: "Omaha, NE", date: "December 15, 2023", rating: 5, product: "Wideband O2 Sensor", text: "Great product for tuning! Responsive sensor and the kit had everything I needed.", verified: true },
+      { reviewer: "Penny Price", initials: "PP", location: "Albany, NY", date: "November 15, 2023", rating: 5, product: "Oil Filter Relocation Kit", text: "This kit is a lifesaver! Made oil changes so much easier and the quality is excellent.", verified: true },
+      { reviewer: "Quinn Quinn", initials: "QQ", location: "San Mateo, CA", date: "October 15, 2023", rating: 5, product: "Silicone Radiator Hoses", text: "High quality hoses that fit perfectly. They look great and improved my cooling system.", verified: true },
+      { reviewer: "Riley Ross", initials: "RR", location: "Columbia, SC", date: "September 15, 2023", rating: 5, product: "Stainless Steel Exhaust Tips", text: "These exhaust tips are beautiful and add a perfect finishing touch.", verified: true },
+      { reviewer: "Samuel Scott", initials: "SS", location: "Cincinnati, OH", date: "August 15, 2023", rating: 5, product: "Adjustable Fuel Pressure Regulator", text: "Awesome product! Easy to adjust and top-notch quality. My car runs so much better.", verified: true },
+      { reviewer: "Tina Turner", initials: "TT", location: "San Diego, CA", date: "July 15, 2023", rating: 5, product: "High-Performance Ignition Coils", text: "These coils improved throttle response and overall performance.", verified: true },
+      { reviewer: "Uma Underwood", initials: "UU", location: "Richmond, VA", date: "June 15, 2023", rating: 5, product: "Performance Brake Pads", text: "Great stopping power with low dust. Perfect for spirited driving.", verified: true },
+      { reviewer: "Victor Vaughn", initials: "VV", location: "Newark, NJ", date: "May 15, 2023", rating: 5, product: "LED Interior Lights", text: "Super bright and modern look. Simple install too.", verified: true },
+      { reviewer: "William Ward", initials: "WW", location: "Oklahoma City, OK", date: "April 15, 2023", rating: 5, product: "Carbon Fiber Rear Spoiler", text: "Looks fantastic and was easy to install. Really enhances the sporty look.", verified: true },
+      { reviewer: "Xenia Xavier", initials: "XX", location: "Seattle, WA", date: "March 15, 2023", rating: 5, product: "Racing Harness Bar", text: "High quality and very sturdy. Straightforward install and looks great.", verified: true },
+      { reviewer: "Yara Young", initials: "YY", location: "Phoenix, AZ", date: "February 15, 2023", rating: 5, product: "Adjustable Rear Camber Arms", text: "Excellent adjustability—dialed in the perfect camber.", verified: true },
+      { reviewer: "Zane Zimmerman", initials: "ZZ", location: "Reno, NV", date: "January 15, 2023", rating: 5, product: "Performance Strut Tower Brace", text: "Top quality and really stiffens up the front end. Handling improved.", verified: true }
+    ];
+
+    // Render helpers
+    function stars(n) {
+      const full = '<i class="fas fa-star" aria-hidden="true"></i>';
+      const empty = '<i class="far fa-star" aria-hidden="true"></i>';
+      return full.repeat(n) + empty.repeat(5 - n);
+    }
+    function avatarColor(name) {
+      // deterministic soft palette
+      const colors = ['#0ea5e9','#f59e0b','#10b981','#ef4444','#8b5cf6','#14b8a6','#eab308','#f97316'];
+      let h = 0;
+      for (let i=0;i<name.length;i++) h = (h + name.charCodeAt(i)) % colors.length;
+      return colors[h];
+    }
+    function toDate(d) { return new Date(d); }
+
+    function computeStats(data) {
+      const total = data.length;
+      const sum = data.reduce((s,r)=>s + (Number(r.rating)||0), 0);
+      const avg = total ? (sum/total) : 0;
+      const dist = {1:0,2:0,3:0,4:0,5:0};
+      data.forEach(r => { dist[r.rating] = (dist[r.rating]||0)+1; });
+      return { total, avg, dist };
+    }
+
+    function renderStats(stats) {
+      document.getElementById('avgRatingValue').textContent = stats.avg.toFixed(1);
+      document.getElementById('avgRatingStars').innerHTML = stars(Math.round(stats.avg));
+      document.getElementById('totalReviews').textContent = stats.total;
+
+      // bars
+      for (let i=1;i<=5;i++) {
+        const countEl = document.getElementById('count-' + i);
+        const barEl = document.getElementById('bar-' + i);
+        const count = stats.dist[i] || 0;
+        countEl.textContent = count;
+        const pct = stats.total ? Math.round((count / stats.total) * 100) : 0;
+        barEl.style.width = pct + '%';
+      }
+
+      // Inject AggregateRating schema based on current stats
+      try {
+        const ld = {
+          "@context": "https://schema.org",
+          "@type": "Organization",
+          "name": "GT86Partz",
+          "url": "https://www.86partz.com/reviews",
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": stats.avg.toFixed(1),
+            "bestRating": "5",
+            "worstRating": "1",
+            "ratingCount": String(stats.total)
+          }
+        };
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.textContent = JSON.stringify(ld);
+        document.head.appendChild(script);
+      } catch(e){}
+    }
+
+    // Filtering, sorting, pagination
+    const state = {
+      filterRating: 0,        // 0 = all
+      sort: 'recent',         // recent | rating_desc | rating_asc
+      page: 1,
+      perPage: 12
+    };
+
+    function applySort(a, b, sortKey) {
+      if (sortKey === 'recent') return toDate(b.date) - toDate(a.date);
+      if (sortKey === 'rating_desc') return b.rating - a.rating || (toDate(b.date) - toDate(a.date));
+      if (sortKey === 'rating_asc') return a.rating - b.rating || (toDate(b.date) - toDate(a.date));
+      return 0;
+    }
+
+    function getFilteredSortedData() {
+      const filtered = state.filterRating ? reviewsData.filter(r => r.rating === state.filterRating) : reviewsData.slice();
+      return filtered.sort((a,b)=>applySort(a,b,state.sort));
+    }
+
+    function renderReviewsPage() {
+      const data = getFilteredSortedData();
+      const totalPages = Math.max(1, Math.ceil(data.length / state.perPage));
+      if (state.page > totalPages) state.page = totalPages;
+
+      const start = (state.page - 1) * state.perPage;
+      const pageData = data.slice(start, start + state.perPage);
+
+      const grid = document.getElementById('allReviewsGrid');
+      grid.innerHTML = pageData.map(r => `
+        <div class="review-card">
+          <div class="review-header">
+            <div class="reviewer-avatar" style="background:${avatarColor(r.reviewer)}" aria-hidden="true">${r.initials}</div>
+            <div class="reviewer-info">
+              <h4>${r.reviewer}</h4>
+              <div class="review-meta">
+                <span>${r.date}</span>
+                ${r.location ? `<span aria-label="Location"><i class="fa fa-location-dot" aria-hidden="true"></i> ${r.location}</span>` : ''}
+                ${r.verified ? `<span class="badge-verified" aria-label="Verified buyer"><i class="fa fa-check-circle" aria-hidden="true"></i> Verified Buyer</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="review-rating" aria-label="${r.rating} out of 5 stars">
+            ${stars(r.rating)}
+          </div>
+          <h5 class="review-product">${r.product}</h5>
+          <p class="review-text">"${r.text}"</p>
+        </div>
+      `).join('');
+
+      renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+      const pag = document.getElementById('reviewsPagination');
+      if (!pag) return;
+      const btns = [];
+      for (let i = 1; i <= totalPages; i++) {
+        btns.push(`<button class="page-btn ${i===state.page ? 'active' : ''}" data-page="${i}" aria-label="Go to page ${i}">${i}</button>`);
+      }
+      pag.innerHTML = btns.join('');
+      pag.querySelectorAll('.page-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.page = Number(btn.getAttribute('data-page'));
+          renderReviewsPage();
+          const top = document.getElementById('allReviewsGrid').offsetTop - 80;
+          window.scrollTo({ top, behavior: 'smooth' });
+        });
+      });
+    }
+
+    function initFilters() {
+      document.querySelectorAll('.chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          state.filterRating = Number(chip.getAttribute('data-rating'));
+          state.page = 1;
+          renderReviewsPage();
+        });
+      });
+
+      const sorter = document.getElementById('sortSelect');
+      sorter.addEventListener('change', () => {
+        state.sort = sorter.value;
+        state.page = 1;
+        renderReviewsPage();
+      });
+    }
+
+    // DOM Ready: init nav, cart count, stats, and reviews
+    document.addEventListener('DOMContentLoaded', function() {
+      // Mobile nav
+      const hamburger = document.getElementById('hamburger');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (hamburger) {
+        hamburger.onclick = function() { mobileMenu.classList.toggle('open'); };
+      }
+      document.querySelectorAll('.mobile-dropdown-btn').forEach(function(btn) {
+        btn.onclick = function() {
+          const content = this.nextElementSibling;
+          if (content.style.display === 'block') {
+            content.style.display = 'none';
+            this.querySelector('i').classList.remove('fa-chevron-up');
+            this.querySelector('i').classList.add('fa-chevron-down');
+          } else {
+            document.querySelectorAll('.mobile-dropdown-content').forEach(function(other) { other.style.display = 'none'; });
+            document.querySelectorAll('.mobile-dropdown-btn i').forEach(function(icon) {
+              icon.classList.remove('fa-chevron-up'); icon.classList.add('fa-chevron-down');
+            });
+            content.style.display = 'block';
+            this.querySelector('i').classList.remove('fa-chevron-down');
+            this.querySelector('i').classList.add('fa-chevron-up');
+          }
+        };
+      });
+      if (mobileMenu) {
+        mobileMenu.addEventListener('click', function(e) {
+          if (e.target === mobileMenu) mobileMenu.classList.remove('open');
+        });
+      }
+
+      // Header cart count
+      try {
+        const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+        const totalCount = cart.reduce((sum, item) => sum + (Number(item.qty)||0), 0);
+        const cartCountEl = document.querySelector('.cart-count');
+        if (cartCountEl) cartCountEl.textContent = totalCount;
+      } catch(e){}
+
+      // Stats + Reviews
+      const stats = computeStats(reviewsData);
+      renderStats(stats);
+      initFilters();
+      renderReviewsPage();
+    });
+  </script>
+</body>
+</html>
